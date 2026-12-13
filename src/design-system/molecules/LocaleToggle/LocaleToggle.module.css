@@ -1,0 +1,16 @@
+/* Same lesson as NavList: the active language was hardcoded to --text-heading,
+   which is ink, and the footer ground is also ink. Colours come from local
+   custom properties so any container can retone the toggle. */
+.root {
+  --lt-active: var(--text-heading);
+  --lt-idle: var(--text-muted);
+  --lt-sep: var(--border-hairline);
+  display: inline-flex; align-items: center;
+  font-family: var(--font-ui); font-size: var(--size-caption);
+  font-weight: var(--weight-ui); letter-spacing: 0.06em;
+}
+.item { display: inline-flex; align-items: center; }
+.sep { color: var(--lt-sep); margin-inline: var(--space-2); }
+.active { color: var(--lt-active); }
+.link { color: var(--lt-idle); text-decoration: none; padding-block: var(--space-1); }
+.link:hover { color: var(--lt-active); text-decoration: underline; text-underline-offset: 0.25em; }

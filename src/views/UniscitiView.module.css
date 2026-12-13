@@ -1,0 +1,48 @@
+/* The opener: the lab loop in a rounded panel, the line of purpose under the
+   statement, same composition as every other hero on the site. */
+.hero {
+  position: relative;
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  min-height: 62svh;
+  display: flex; align-items: flex-end;
+  padding-block: var(--space-20) var(--space-12);
+  background: var(--ink-900);
+}
+.heroMedia { position: absolute; inset: 0; }
+.heroContent {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5);
+  max-width: 44rem;
+}
+.heroLead { font-size: var(--size-body-lg); color: var(--paper-000); max-width: 46ch; }
+
+/* The clips band, on the page ground between the hero and the form. */
+.clips { background: var(--surface-page); padding-block: var(--section-y) 0; }
+.clipsHeading {
+  font-size: var(--size-display-3); line-height: var(--lh-display);
+  margin-bottom: var(--heading-gap);
+}
+
+/* The form sits in the apricot panel: clay-050, the lightest step of the
+   brand book's clay, the same ground as the band on the homepage. */
+.formSection { background: var(--surface-page); padding-block: var(--section-y); }
+.panel {
+  background: var(--clay-050); color: var(--ink-900);
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  padding-block: var(--space-16);
+}
+.heading {
+  font-size: var(--size-display-3); line-height: var(--lh-display);
+  color: inherit; margin-bottom: var(--heading-gap);
+}
+/* The controls keep their white ground, so the form reads as paper laid on
+   the panel. */
+.panel :global(form) { max-width: 44rem; }
+
+@media (max-width: 767px) {
+  .hero { min-height: 52svh; padding-block: var(--space-16) var(--space-10); border-radius: var(--radius-lg); }
+  .panel { padding-block: var(--space-10); border-radius: var(--radius-lg); }
+}

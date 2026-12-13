@@ -1,0 +1,27 @@
+.root { display: flex; flex-direction: column; }
+.step {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border-hairline);
+}
+/* One hairline family, above each step. Never top and bottom on every row. */
+.step:last-child { border-bottom: 1px solid var(--border-hairline); }
+
+.numeral {
+  font-family: var(--font-heading);
+  font-size: var(--size-display-3);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+  user-select: none;
+}
+.text { display: flex; flex-direction: column; gap: var(--space-3); }
+.label { font-size: var(--size-h3); color: var(--text-heading); }
+.body { font-size: var(--size-body-sm); color: var(--text-body); max-width: 48ch; }
+
+@media (max-width: 559px) {
+  .step { grid-template-columns: 3.25rem 1fr; gap: var(--space-4); }
+  .numeral { font-size: var(--size-h1); }
+}

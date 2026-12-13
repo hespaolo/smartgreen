@@ -1,0 +1,267 @@
+/* ---------------------------------------------------------------------------
+   Smart Green :: colour
+   Provenance is marked on every ramp. BOOK = measured off the brand book PDF
+   (design-resources/Brand Book - Smart Green.pdf, 27pp). DERIVED = interpolated
+   between measured stops. UNLIT = present but unused, awaiting client sign-off.
+   Product code reads semantic aliases only. Ramp names never leave this file.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Ink. BOOK p.12 colour page, and the ink declared inside the logo SVGs.
+     Steps below 800 are DERIVED, pulled slightly cool so they sit on the
+     book's blue-grey grounds instead of muddying against them. */
+  --ink-900: #111111;
+  --ink-800: #1e1e1e;
+  --ink-600: #4a4f52;
+  /* Calibrated to clear 4.5:1 as --text-muted on every ground it can land on:
+     paper-050, paper-100 and sky-100. The lightest of the three, sky-100, is
+     what sets the value. */
+  --ink-400: #5f666a;
+  --ink-300: #9aa3a8;
+  --ink-200: #c8d0d5;
+  --ink-100: #e3e8eb;
+
+  /* Sky. BOOK, and this is the correction that matters: the pale grainy
+     blue-grey is the book's dominant page ground (p.8, p.13, p.18, p.20-25),
+     not a derivation. 200/300/400 are measured off p.22. */
+  --sky-050: #eef3f6;
+  --sky-100: #dde7ec;
+  --sky-200: #cbdae1;
+  --sky-300: #bdc6cd;
+  --sky-400: #b1bdc5;
+  --sky-600: #7f8e98;
+  --sky-800: #46545d;
+
+  /* Paper. White is BOOK p.12. The warm off-whites are DERIVED, for the
+     paper bands that alternate with sky and photography. */
+  --paper-000: #ffffff;
+  --paper-050: #faf9f6;
+  --paper-100: #f4f3ef;
+  --paper-200: #ebe9e2;
+
+  /* Space. The Smart Greenspace unit. BOOK p.11, measured off the lockup:
+     a warm brown ground with a sand wordmark. This replaces the blue-black
+     that the first design brief derived, which appears nowhere in the source. */
+  --space-900: #241c18;
+  --space-800: #2b211c;
+  --space-700: #35261f;
+  --space-500: #4b4239;
+  --sand-300: #e4d0ae;
+  --sand-500: #d6bb8f;
+  --sand-700: #a88d63;
+
+  /* Terra. The Smart Green Terra unit. Not in the brand book, which predates
+     the unit: measured off the team's own lockup,
+     design-resources/smartGreenTERRA.png. "terra" is set in #d9ebce over a
+     moss and olive photograph, so the ground is a deep moss and the accent is
+     that pale leaf. The mid and dark steps are DERIVED from the photo's
+     shadows (#6e7011, #7b7f14), pulled darker so paper text clears 4.5:1. */
+  --terra-900: #1b1f10;
+  --terra-800: #232815;
+  --terra-700: #2d331b;
+  --terra-500: #4a5230;
+  --leaf-300: #d9ebce;
+  --leaf-500: #b7d1a0;
+  --leaf-700: #56703d;
+
+  /* Clay. BOOK, the cut-out warm-skin hand that recurs bleeding off the right
+     edge of p.8, p.19, p.22-24. The only saturated element in the book. */
+  /* DERIVED, September 2026: the lightest step, pulled toward orange for the
+     application panel on /unisciti, where 100 read as pink. */
+  --clay-050: #f7e4cf;
+  --clay-100: #f0ddd4;
+  --clay-300: #d7a58e;
+  --clay-500: #a9553c;
+  --clay-700: #6f3323;
+
+  /* Green. UNLIT. There is no green anywhere in the brand book: p.12, the
+     colour page, is white and #1e1e1e on brown. The first design brief invented
+     this ramp and marked it "confirm before production". It is kept
+     here so a sign-off is a one-line change, and it is referenced by nothing. */
+  --green-050: #edf3ee;
+  --green-100: #d4e3d8;
+  --green-300: #8fb79a;
+  --green-500: #3e7a54;
+  --green-600: #2f6343;
+  --green-700: #23512f;
+  --green-900: #12291c;
+}
+
+/* --- semantic aliases, parent brand -------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --brand-primary: var(--ink-800);
+  --brand-primary-hover: var(--ink-900);
+  --brand-primary-press: #000000;
+  --brand-on-primary: var(--paper-000);
+  --brand-ink: var(--ink-800);
+  --brand-accent: var(--clay-500);
+
+  --surface-page: var(--paper-050);
+  --surface-card: var(--paper-000);
+  --surface-sunken: var(--paper-100);
+  --surface-quiet: var(--sky-100);
+  --surface-brand: var(--sky-300);
+  --surface-inverse: var(--ink-900);
+  /* The footer is always the deepest tone of whichever brand is on screen,
+     which --surface-inverse cannot express: inverse of a dark scope is light. */
+  --surface-footer: var(--ink-900);
+  --text-on-footer: var(--paper-000);
+  --text-on-footer-muted: var(--ink-300);
+
+  --text-heading: var(--ink-900);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-400);
+  --text-on-inverse: var(--paper-000);
+  --text-on-inverse-muted: var(--ink-300);
+  --text-on-brand: var(--ink-900);
+  --text-link: var(--ink-900);
+  --text-link-hover: var(--ink-900);
+
+  --border-hairline: var(--ink-200);
+  --border-strong: var(--ink-600);
+  --border-quiet: var(--ink-100);
+  --border-focus: var(--ink-800);
+
+  --state-success: var(--sky-800);
+  --state-success-bg: var(--sky-050);
+  --state-warning: var(--clay-700);
+  --state-warning-bg: var(--clay-100);
+  --state-danger: #8c2f22;
+  --state-danger-bg: #f6e4e0;
+  --state-info: var(--sky-800);
+  --state-info-bg: var(--sky-050);
+
+  /* The scrim is the only gradient in this brand. --scrim-alpha is set
+     per image by the Scrim atom, from the value measured off that image. */
+  --scrim-alpha: 0.62;
+  /* Stops mirrored in scripts/images/scrim-stops.mjs, which solves for the
+     alpha each photograph needs. If you change one, change both: the check in
+     build-derivatives fails when they drift. */
+  --scrim-photo: linear-gradient(
+    to top,
+    rgb(17 17 17 / var(--scrim-alpha)) 0%,
+    rgb(17 17 17 / calc(var(--scrim-alpha) * 0.85)) 45%,
+    rgb(17 17 17 / calc(var(--scrim-alpha) * 0.35)) 70%,
+    transparent 90%
+  );
+  --scrim-flat: rgb(17 17 17 / 0.55);
+}
+
+/* --- Smart Greenspace scope ---------------------------------------------- */
+/* A scope, not a second palette. Every alias declared above is redeclared
+   here; scripts/check/tokens-parity.mjs fails the build if one is missed. */
+
+[data-brand="greenspace"] {
+  color-scheme: dark;
+
+  --brand-primary: var(--sand-500);
+  --brand-primary-hover: var(--sand-300);
+  --brand-primary-press: #c0a67c;
+  --brand-on-primary: var(--space-900);
+  --brand-ink: var(--paper-000);
+  --brand-accent: var(--sand-500);
+
+  --surface-page: var(--space-900);
+  --surface-card: var(--space-800);
+  --surface-sunken: var(--space-900);
+  --surface-quiet: var(--space-800);
+  --surface-brand: var(--space-700);
+  --surface-inverse: var(--paper-000);
+  --surface-footer: #17110e;
+  --text-on-footer: var(--paper-000);
+  --text-on-footer-muted: #9a8c80;
+
+  --text-heading: var(--paper-000);
+  --text-body: #cbbfb3;
+  --text-muted: #9a8c80;
+  --text-on-inverse: var(--space-900);
+  --text-on-inverse-muted: var(--space-500);
+  --text-on-brand: var(--paper-000);
+  --text-link: var(--sand-500);
+  --text-link-hover: var(--sand-300);
+
+  --border-hairline: #4b4239;
+  --border-strong: #6d6055;
+  --border-quiet: #3a2e27;
+  --border-focus: var(--sand-500);
+
+  --state-success: var(--sand-500);
+  --state-success-bg: var(--space-700);
+  --state-warning: var(--sand-300);
+  --state-warning-bg: var(--space-700);
+  --state-danger: #e0a094;
+  --state-danger-bg: #3d2320;
+  --state-info: var(--sand-500);
+  --state-info-bg: var(--space-700);
+
+  --scrim-alpha: 0.62;
+  --scrim-photo: linear-gradient(
+    to top,
+    rgb(20 15 12 / var(--scrim-alpha)) 0%,
+    rgb(20 15 12 / calc(var(--scrim-alpha) * 0.85)) 45%,
+    rgb(20 15 12 / calc(var(--scrim-alpha) * 0.35)) 70%,
+    transparent 90%
+  );
+  --scrim-flat: rgb(20 15 12 / 0.6);
+}
+
+/* --- Smart Green Terra scope --------------------------------------------- */
+/* The hydroponic and aeroponic unit. Same contract as Greenspace: every alias
+   is redeclared, and tokens-parity checks this block too. */
+
+[data-brand="terra"] {
+  color-scheme: dark;
+
+  --brand-primary: var(--leaf-300);
+  --brand-primary-hover: #eaf4e2;
+  --brand-primary-press: var(--leaf-500);
+  --brand-on-primary: var(--terra-900);
+  --brand-ink: var(--paper-000);
+  --brand-accent: var(--leaf-300);
+
+  --surface-page: var(--terra-900);
+  --surface-card: var(--terra-800);
+  --surface-sunken: var(--terra-900);
+  --surface-quiet: var(--terra-800);
+  --surface-brand: var(--terra-700);
+  --surface-inverse: var(--paper-000);
+  --surface-footer: #12150a;
+  --text-on-footer: var(--paper-000);
+  --text-on-footer-muted: #98a08a;
+
+  --text-heading: var(--paper-000);
+  --text-body: #c9d0bb;
+  --text-muted: #98a08a;
+  --text-on-inverse: var(--terra-900);
+  --text-on-inverse-muted: var(--terra-500);
+  --text-on-brand: var(--paper-000);
+  --text-link: var(--leaf-300);
+  --text-link-hover: #eaf4e2;
+
+  --border-hairline: #3e4529;
+  --border-strong: #626b4a;
+  --border-quiet: #2b3119;
+  --border-focus: var(--leaf-300);
+
+  --state-success: var(--leaf-300);
+  --state-success-bg: var(--terra-700);
+  --state-warning: var(--sand-300);
+  --state-warning-bg: var(--terra-700);
+  --state-danger: #e0a094;
+  --state-danger-bg: #3d2320;
+  --state-info: var(--leaf-300);
+  --state-info-bg: var(--terra-700);
+
+  --scrim-alpha: 0.62;
+  --scrim-photo: linear-gradient(
+    to top,
+    rgb(16 20 10 / var(--scrim-alpha)) 0%,
+    rgb(16 20 10 / calc(var(--scrim-alpha) * 0.85)) 45%,
+    rgb(16 20 10 / calc(var(--scrim-alpha) * 0.35)) 70%,
+    transparent 90%
+  );
+  --scrim-flat: rgb(16 20 10 / 0.6);
+}

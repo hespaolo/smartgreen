@@ -1,0 +1,12 @@
+.root {
+  border: 1px dashed var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-10);
+  background: var(--surface-sunken);
+}
+.text {
+  font-family: var(--font-ui);
+  font-size: var(--size-body-sm);
+  color: var(--text-muted);
+  max-width: 60ch;
+}

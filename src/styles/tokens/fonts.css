@@ -1,0 +1,4 @@
+/* Smart Green :: fonts. The families themselves are self-hosted at build time
+   by next/font in src/styles/fonts.ts, which sets --font-noto-serif and
+   --font-prompt on <html>. This file exists so the tokens/ folder stays
+   liftable, per docs/principi.md §1. */

@@ -1,0 +1,99 @@
+.root { display: contents; }
+
+/* The trigger: a small pill with the word and a two-line glyph that folds
+   into a cross. */
+.toggle {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  min-height: var(--tap-min); padding: 0 var(--space-2) 0 var(--space-4);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  background: transparent; color: var(--text-heading);
+  font-family: var(--font-ui); font-size: var(--size-body-sm); font-weight: var(--weight-ui);
+  cursor: pointer;
+}
+.toggle:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.burger {
+  position: relative; width: 2rem; height: 2rem; flex: none;
+  display: inline-block;
+}
+.burger i {
+  position: absolute; left: 0.5rem; right: 0.5rem; height: 1.5px; background: currentColor;
+  top: 50%; transition: transform var(--dur-base) var(--ease-out);
+}
+.burger i:first-child { transform: translateY(-3.5px); }
+.burger i:last-child { transform: translateY(3.5px); }
+.burger[data-open] i:first-child { transform: rotate(45deg); }
+.burger[data-open] i:last-child { transform: rotate(-45deg); }
+
+/* The sheet. A rounded ink panel that fills the screen less the same inset
+   the hero and the footer use, rising from the bottom over a dimmed page. */
+.sheet {
+  position: fixed; inset: auto 0 0 0;
+  width: auto; max-width: none; max-height: none;
+  margin: 0 var(--panel-inset);
+  height: calc(100dvh - var(--panel-inset));
+  padding: 0; border: 0;
+  background: var(--ink-900); color: var(--paper-000);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sheet::backdrop { background: rgb(17 17 17 / 0); transition: background-color 460ms var(--ease-out); }
+.sheet.shown { transform: none; }
+.sheet.shown::backdrop { background: rgb(17 17 17 / 0.45); }
+
+.inner {
+  height: 100%; display: flex; flex-direction: column;
+  outline: none;
+  padding: var(--space-5) var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-8); }
+.close {
+  display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min);
+  border: 1px solid var(--ink-600); border-radius: 50%; background: transparent; color: var(--paper-000); cursor: pointer;
+}
+.close:focus-visible { outline: 2px solid var(--paper-000); outline-offset: 2px; }
+
+/* The destinations, set as headings. Each line arrives a beat after the
+   one before, once the sheet is up. */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.item {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: var(--space-4) 0;
+  font-family: var(--font-heading); font-size: var(--size-display-3); line-height: 1.1;
+  letter-spacing: var(--ls-heading); color: var(--paper-000); text-decoration: none;
+  border-bottom: 1px solid var(--ink-800);
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 380ms var(--ease-out), transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(120ms + var(--i) * 40ms);
+}
+.shown .item { opacity: 1; transform: none; }
+.item[aria-current="page"] { color: var(--clay-300); }
+.item:focus-visible { outline: 2px solid var(--paper-000); outline-offset: -2px; }
+
+.foot { margin-top: auto; padding-top: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+.ctas { display: flex; gap: var(--space-2); }
+.cta {
+  /* Sized by the label, so the longer one gets the room it needs. */
+  flex: 1 1 auto; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 3.25rem; padding-inline: var(--space-3);
+  white-space: nowrap;
+  border-radius: var(--button-radius); text-decoration: none;
+  font-family: var(--font-ui); font-weight: var(--button-font-weight); font-size: var(--button-font-size);
+}
+/* Side by side on a phone: the arrows go below 420px so both labels fit. */
+@media (max-width: 419px) { .cta > svg { display: none; } }
+@media (max-width: 379px) { .cta { font-size: var(--size-caption); padding-inline: var(--space-2); } }
+.ctaPrimary { background: var(--paper-000); color: var(--ink-900); }
+.ctaGhost { color: var(--paper-000); border: 1px solid rgb(255 255 255 / 0.5); }
+.lang { --lt-active: var(--paper-000); --lt-idle: var(--ink-300); --lt-sep: var(--ink-600); align-self: flex-start; }
+.lang > * { --lt-active: var(--paper-000); --lt-idle: var(--ink-300); --lt-sep: var(--ink-600); }
+
+.locked { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet, .sheet::backdrop, .item, .burger i { transition: none; }
+  .item { opacity: 1; transform: none; }
+}

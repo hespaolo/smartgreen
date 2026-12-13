@@ -1,0 +1,34 @@
+/* Smart Green :: spacing. docs/principi.md §3, 4px scale. */
+:root {
+  --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.25rem;  --space-6: 1.5rem;
+  --space-8: 2rem;     --space-10: 2.5rem;  --space-12: 3rem;
+  --space-16: 4rem;    --space-20: 5rem;    --space-24: 6rem;
+  --space-32: 8rem;
+
+  --gutter: 1.5rem;
+  /* Vertical rhythm, taken from /terra and /spazio. Every band uses one of
+     these four and nothing else, so the page keeps one cadence:
+       --section-y      a normal band, top and bottom
+       --section-y-lg   a feature band (purpose, the two units)
+       --opener-top/-bottom  the text opener at the top of an inner page
+       --heading-gap    a section heading to its content */
+  --section-y: 6rem;
+  --section-y-lg: 8rem;
+  --opener-top: 6rem;
+  --opener-bottom: 5rem;
+  --heading-gap: 3rem;
+  /* Side margin of a set-in panel, so the page ground shows around it. */
+  --panel-inset: clamp(0.75rem, 1.4vw, 1.5rem);
+  --container-max: 75rem; /* 1200 */
+  --field-height: 2.75rem;
+  --tap-min: 2.75rem;
+  --header-height: 4.5rem; /* 72, inside the 80 cap */
+}
+@media (max-width: 767px) {
+  :root {
+    --section-y: 4.5rem; --section-y-lg: 5.5rem;
+    --opener-top: 4rem; --opener-bottom: 3.5rem; --heading-gap: 2rem;
+    --gutter: 1rem; --header-height: 3.75rem;
+  }
+}

@@ -1,0 +1,82 @@
+.root { background: var(--surface-page); padding-block: var(--section-y); }
+.head { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-12); max-width: 56ch; }
+.heading { font-size: var(--size-display-3); line-height: var(--lh-display); color: var(--text-heading); }
+.lead { font-size: var(--size-body-lg); color: var(--text-body); }
+
+.group { padding-top: var(--space-10); border-top: 1px solid var(--border-hairline); }
+.group + .group { margin-top: var(--space-16); }
+.groupHead { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-8); max-width: 52ch; }
+.groupTitle { font-size: var(--size-h2); color: var(--text-heading); }
+.groupBody { color: var(--text-body); }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.wide { grid-column: span 2; }
+.full { grid-column: 1 / -1; }
+.tall { grid-row: span 2; }
+
+/* A specimen: the live component on a quiet stage, its address underneath. */
+.spec {
+  margin: 0; display: flex; flex-direction: column;
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  background: var(--surface-card);
+}
+.stage {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 12rem; padding: var(--space-8) var(--space-6);
+  background: var(--surface-sunken);
+}
+/* The ground inverse and ghost buttons are drawn for. */
+.dark { background: var(--ink-900); color: var(--paper-000); }
+.caption {
+  display: flex; flex-direction: column; gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+}
+.name { font-family: var(--font-ui); font-size: var(--size-body-sm); font-weight: var(--weight-ui); color: var(--text-heading); }
+.where, .token {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem; color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); }
+.stack { display: flex; flex-direction: column; gap: var(--space-5); width: 100%; }
+.inlineScope { display: inline-flex; color: var(--paper-000); background: var(--space-700); padding: var(--space-3); border-radius: var(--radius-md); }
+
+.typeList { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.typeList li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); line-height: 1.1; color: var(--text-heading); }
+.typeList li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.radii { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); width: 100%; }
+.radius { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.radius span { width: 3.5rem; height: 3.5rem; background: var(--sky-200); }
+
+.spaces { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; }
+.space { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: var(--space-3); }
+.space span { display: block; height: 0.75rem; background: var(--clay-300); border-radius: 2px; }
+.space .token { grid-column: 2; grid-row: 1; justify-self: end; }
+
+.icons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-5); color: var(--text-heading); }
+
+.cardWrap { width: 100%; max-width: 18rem; }
+.fields { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+
+.organisms { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.organism {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-5); border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  color: var(--text-body);
+}
+
+@media (max-width: 1099px) {
+  .grid, .organisms { grid-template-columns: repeat(2, 1fr); }
+  .tall { grid-row: auto; }
+}
+@media (max-width: 699px) {
+  .grid, .organisms, .fields { grid-template-columns: 1fr; }
+  .wide, .full { grid-column: auto; }
+  .tall { grid-row: auto; }
+  .stage { padding: var(--space-6) var(--space-4); }
+}

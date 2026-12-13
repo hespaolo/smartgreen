@@ -1,0 +1,21 @@
+.root { display: inline-flex; align-items: center; gap: calc(var(--space-3)); }
+.words { display: flex; flex-direction: column; line-height: 1; }
+.name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--lockup-size) * 0.66);
+  line-height: 1;
+}
+/* "space" sits under "Smart", set in the sans, in the sand accent. p.11. */
+.unit {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-ui);
+  font-size: calc(var(--lockup-size) * 0.4);
+  letter-spacing: 0.01em;
+  color: var(--sand-500);
+  margin-top: calc(var(--lockup-size) * 0.06);
+}
+/* "terra" in the same slot, in the pale leaf green of smartGreenTERRA.png. */
+.terra { color: var(--leaf-300); }
+.ink .terra { color: var(--leaf-700); }
+.ink .name { color: var(--ink-800); }
+.paper .name { color: var(--paper-000); }

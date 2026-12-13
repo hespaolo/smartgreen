@@ -1,0 +1,81 @@
+/* The one source of button styling on the site. SmartLink (internal routes),
+   Button (files, external links, form actions) and every hand placed CTA
+   take their classes from here, and their size, radius and type from the
+   --button-* tokens in tokens/components.css. Change it here, it changes
+   everywhere. */
+.root {
+  display: inline-flex; align-items: center; gap: var(--button-gap);
+  font-family: var(--font-ui); font-weight: var(--button-font-weight);
+  font-size: var(--button-font-size);
+  text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard),
+              transform var(--dur-instant) var(--ease-standard);
+}
+.root:active { transform: translateY(1px); }
+.root:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.root:disabled { opacity: 0.6; cursor: progress; }
+
+/* Text link. One underline under the words and the arrow together, drawn
+   as a rule rather than text-decoration, which breaks at every child element.
+   Hover thickens it rather than shifting colour. The right padding leaves
+   room for the arrow head to travel without leaving the rule. */
+.text {
+  position: relative;
+  color: var(--text-link);
+  gap: var(--space-3);
+  padding: 0 0.25em 0.3em 0;
+  background: none; border: 0;
+}
+.text::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transition: height var(--dur-fast) var(--ease-out);
+}
+.text:hover { color: var(--text-link-hover); }
+.text:hover::after { height: 2px; }
+
+/* Every boxed variant shares one shape. */
+.primary, .secondary, .inverse, .ghost {
+  min-height: var(--button-height); padding-inline: var(--button-pad-x);
+  border-radius: var(--button-radius);
+  border: 1px solid transparent;
+}
+
+/* Filled. Hover darkens, never lightens. */
+.primary { background: var(--brand-primary); color: var(--brand-on-primary); }
+.primary:hover { background: var(--brand-primary-hover); }
+.primary:active { background: var(--brand-primary-press); }
+
+.secondary { color: var(--text-heading); border-color: var(--border-strong); background: transparent; }
+.secondary:hover { background: var(--paper-200); }
+
+/* For use over photography and on the inverted scope. Carries its own ground
+   so it never becomes white text on an unknown image. */
+.inverse { background: var(--paper-000); color: var(--ink-900); }
+.inverse:hover { background: var(--paper-200); }
+
+/* The secondary action over photography: white hairline, white words, no
+   ground. Only ever next to an inverse button, which carries the contrast. */
+.ghost {
+  color: var(--paper-000);
+  border-color: rgb(255 255 255 / 0.85);
+  background: rgb(17 17 17 / 0.25);
+}
+.ghost:hover { background: rgb(255 255 255 / 0.12); border-color: var(--paper-000); }
+
+.large { min-height: var(--button-height-lg); }
+
+/* Round icon button: carousel arrows, dialog close. */
+.icon {
+  width: var(--icon-button-size); height: var(--icon-button-size);
+  display: inline-grid; place-items: center; padding: 0;
+  border-radius: var(--icon-button-radius);
+  border: 1px solid var(--border-hairline);
+  background: none; color: var(--text-heading); cursor: pointer;
+}
+.icon:hover:not(:disabled) { background: var(--surface-sunken); border-color: var(--border-strong); }
+.icon:disabled { opacity: 0.35; cursor: default; }

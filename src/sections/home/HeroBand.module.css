@@ -1,0 +1,43 @@
+.root {
+  position: relative;
+  /* A rounded panel set into the page ground, the first of the panels the
+     page is built from, rather than a dark band cut against a pale header. */
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  /* One screen less the header and the panel's own inset. svh, not dvh: with
+     dvh the panel grows as Safari's address bar collapses, and a cover video
+     re-crops on every pixel of that growth, which reads as a zoom tied to the
+     scroll. svh keeps the small viewport's height, so the frame holds still. */
+  min-height: calc(100svh - var(--header-height) - var(--panel-inset));
+  display: flex; align-items: flex-start;
+  /* Statement and actions sit high, over the tent wall, and the seedlings
+     keep the lower half of the frame to themselves. */
+  padding-block: var(--space-20) var(--space-16);
+  overflow: hidden;
+  background: var(--ink-900);
+}
+.media { position: absolute; inset: 0; }
+.content {
+  position: relative;
+  display: flex; flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: 44rem;
+}
+.content > :global(.sg-statement) { margin-block: var(--space-2); }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+@media (max-width: 767px) {
+  .root { padding-block: var(--space-12) var(--space-10); }
+  /* Side by side on a phone too, sharing the row. Tighter padding, and the
+     arrows go below 420px so both labels fit on one line at 390. */
+  .ctas { flex-wrap: nowrap; gap: var(--space-2); width: 100%; }
+  .ctas > :global(a) {
+    flex: 1 1 auto; justify-content: center; white-space: nowrap;
+    min-height: 3.25rem; padding-inline: var(--space-4);
+  }
+}
+
+@media (max-width: 419px) {
+  .ctas > :global(a) > svg { display: none; }
+}

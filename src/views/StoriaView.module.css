@@ -1,0 +1,184 @@
+/* Opener: the lab timelapse in a rounded panel set into the page, statement
+   bottom left over a bottom-up scrim, like the homepage hero. */
+.hero {
+  position: relative;
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  /* svh for the same reason as the homepage hero: a frame that holds still. */
+  min-height: calc(100svh - var(--header-height) - var(--panel-inset));
+  display: flex; align-items: flex-end;
+  padding-block: var(--space-20) var(--space-16);
+  background: var(--ink-900);
+}
+.heroMedia { position: absolute; inset: 0; }
+.heroContent {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5);
+  max-width: 44rem;
+}
+.heroLead { font-size: var(--size-body-lg); color: var(--paper-000); max-width: 40ch; }
+
+/* The chapters, down one vertical line. */
+.story { background: var(--surface-page); padding-block: var(--section-y); }
+.track { position: relative; --rail: 2.5rem; }
+/* The line: a hairline track with an ink fill that scales down it as the
+   section scrolls through the viewport. Without scroll-driven animations the
+   fill is simply drawn in full. */
+.line {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--rail) / 2);
+  width: 1px; background: var(--border-hairline);
+}
+.line::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--ink-900);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .line::after {
+    transform: scaleY(0);
+    animation: sg-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 20% exit 60%;
+  }
+}
+@keyframes sg-draw { to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .line::after { animation: none; transform: none; }
+}
+
+.chapters { display: flex; flex-direction: column; gap: var(--space-24, 6rem); }
+.chapter { position: relative; padding-left: calc(var(--rail) + var(--space-8)); }
+.dot {
+  position: absolute; left: calc(var(--rail) / 2 - 6px); top: 0.9rem;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--surface-page); border: 1px solid var(--ink-900);
+}
+.chapterGrid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  gap: var(--space-12); align-items: start;
+}
+.text { display: flex; flex-direction: column; gap: var(--space-5); }
+.year {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4);
+  font-family: var(--font-display); font-size: var(--size-display-1);
+  line-height: 1; letter-spacing: var(--ls-display);
+  color: var(--text-heading); font-variant-numeric: tabular-nums;
+}
+/* Placeholder marker for facts the client has not checked yet. */
+.todo {
+  font-family: var(--font-ui); font-size: var(--size-caption); font-weight: var(--weight-ui);
+  letter-spacing: normal;
+  padding: var(--space-1, 0.25rem) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--clay-500); color: var(--clay-700); background: var(--clay-050);
+}
+.title { font-size: var(--size-display-3); line-height: var(--lh-display); }
+.body { font-size: var(--size-body-lg); color: var(--text-body); max-width: 46ch; }
+.milestones {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  margin-top: var(--space-2); padding-top: var(--space-5);
+  border-top: 1px solid var(--border-hairline);
+  max-width: 46ch;
+}
+.milestone { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); font-size: var(--size-body); color: var(--text-body); }
+.date { font-family: var(--font-ui); font-weight: var(--weight-ui); color: var(--text-heading); }
+
+.photos { display: grid; gap: var(--space-3); }
+.pair { grid-template-columns: 1fr 1fr; }
+.photo {
+  aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+/* Archive rail. */
+.archive { background: var(--surface-page); padding-block: 0 var(--section-y); }
+.archiveHeading { font-size: var(--size-display-3); max-width: 16ch; margin-bottom: var(--heading-gap); }
+
+/* The next chapter: an ink panel with the invitation. */
+.future { background: var(--surface-page); padding-bottom: var(--section-y); }
+.futurePanel {
+  margin-inline: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  background: var(--ink-900); color: var(--paper-000);
+  padding: var(--space-20) clamp(var(--space-6), 6vw, var(--space-20));
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6);
+}
+.futureHeading { font-size: var(--size-display-2); line-height: var(--lh-display); color: inherit; max-width: 16ch; }
+.futureBody { font-size: var(--size-body-lg); max-width: 46ch; color: var(--paper-000); }
+.futureCtas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+
+@media (max-width: 899px) {
+  .chapterGrid { grid-template-columns: 1fr; gap: var(--space-8); }
+  .photos:not(.pair) { max-width: 26rem; }
+}
+/* Phone: the same line, closer to the edge, lighter type. */
+@media (max-width: 767px) {
+  .hero { padding-block: var(--space-12) var(--space-10); border-radius: var(--radius-lg); }
+  .track { --rail: 1rem; }
+  .chapters { gap: var(--space-16); }
+  .chapter { padding-left: calc(var(--rail) + var(--space-5)); }
+  .dot { top: 0.55rem; width: 11px; height: 11px; left: calc(var(--rail) / 2 - 5px); }
+  .year { font-size: var(--size-display-2); gap: var(--space-3); }
+  .milestone { grid-template-columns: 1fr; gap: 0; }
+  .futurePanel { padding: var(--space-12) var(--space-5); border-radius: var(--radius-lg); }
+  .futureHeading { font-size: var(--size-display-3); }
+  .futureCtas { flex-wrap: nowrap; width: 100%; gap: var(--space-2); }
+  .futureCtas > a { flex: 1 1 auto; justify-content: center; white-space: nowrap; padding-inline: var(--space-3); font-size: 0.8125rem; }
+  .futureCtas > a > svg { display: none; }
+}
+
+/* Brought over from the old Chi siamo page, which this one absorbed. */
+.team { background: var(--surface-page); padding-block: var(--section-y); }
+.teamHeading { font-size: var(--size-display-3); max-width: 16ch; margin-bottom: var(--heading-gap); }
+.vm { background: var(--surface-brand); color: var(--text-on-brand); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); padding-block: var(--section-y); }
+.vmInner {
+  width: 100%; max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12);
+}
+.vmItem { display: flex; flex-direction: column; gap: var(--space-5); }
+.vmItem :global(.sg-eyebrow) { color: var(--ink-600); }
+/* Everybody in one row of round portraits, founder first. A name under a
+   face reads as a person; a table of roles reads as a directory. */
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--space-10) var(--space-6);
+}
+.person {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--space-2);
+}
+.avatar {
+  width: 8.75rem; height: 8.75rem; margin-bottom: var(--space-3);
+  border-radius: 50%; overflow: hidden;
+  background: var(--surface-sunken);
+  display: block;
+}
+/* Each portrait is cropped to its own face at build time (zoom and focal in
+   scripts/images/sources.mjs), so the circle shows the frame as it is. */
+.avatar :global(picture), .avatar :global(img) {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.name { font-family: var(--font-heading); font-size: var(--size-h3); color: var(--text-heading); }
+.role {
+  font-family: var(--font-ui); font-size: var(--size-micro);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-muted);
+}
+.org { font-size: var(--size-body-sm); color: var(--text-body); }
+/* Name and role still to be supplied by the team. */
+.todo {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui); font-size: var(--size-caption);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+  border: 1px dashed var(--clay-500); color: var(--clay-700); background: var(--clay-050);
+}
+
+@media (max-width: 767px) {
+  .vmInner { grid-template-columns: 1fr; gap: var(--space-10); }
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
+  .avatar { width: 7.5rem; height: 7.5rem; }
+}
+

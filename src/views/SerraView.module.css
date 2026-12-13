@@ -1,0 +1,14 @@
+/* The model takes the whole screen below the header. */
+.full { height: calc(100svh - var(--header-height)); min-height: 22rem; }
+
+.back {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 6px 12px 6px 10px; border-radius: var(--radius-pill);
+  background: var(--surface-card); color: var(--text-heading);
+  border: 1px solid var(--border-hairline); box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
+  font: var(--weight-ui) var(--size-caption)/1 var(--font-ui); text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.back:hover { border-color: var(--border-strong); }
+.back:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .back { transition: none; } }

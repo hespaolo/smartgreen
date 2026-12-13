@@ -1,0 +1,22 @@
+.panel {
+  background: var(--clay-050); color: var(--ink-900);
+  border-radius: var(--radius-panel);
+  padding: var(--space-16) var(--space-12);
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-10);
+}
+.heading { font-size: var(--size-display-2); line-height: var(--lh-display); max-width: 16ch; color: inherit; }
+.ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* Primary in ink on the apricot ground, secondary an ink hairline. */
+.primary { background: var(--ink-900); color: var(--paper-000); }
+.primary:hover { background: var(--ink-800); }
+.secondary { border-color: var(--ink-900); color: var(--ink-900); }
+.secondary:hover { background: rgb(17 17 17 / 0.06); }
+@media (max-width: 767px) {
+  .panel { padding: var(--space-10) var(--space-5); gap: var(--space-8); border-radius: var(--radius-lg); }
+  .heading { font-size: var(--size-display-3); }
+  /* Side by side on a phone, sharing the row; the arrows go so both labels
+     stay on one line. */
+  .ctas { flex-wrap: nowrap; width: 100%; gap: var(--space-2); }
+  .ctas > a { flex: 1 1 auto; justify-content: center; white-space: nowrap; padding-inline: var(--space-3); font-size: 0.8125rem; }
+  .ctas > a > svg { display: none; }
+}

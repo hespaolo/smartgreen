@@ -1,0 +1,25 @@
+/* ---------------------------------------------------------------------------
+   Smart Green :: component tokens
+   The knobs the design system section of /linee-guida points at. Every
+   button, icon button and icon on the site reads these, so a change here
+   cascades everywhere at once. Colour stays in colors.css, per brand scope.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Buttons: SmartLink, Button, the form submit, the mobile sheet CTAs. */
+  --button-height: var(--tap-min);
+  --button-height-lg: 3rem;
+  --button-pad-x: var(--space-6);
+  --button-radius: var(--radius-md);
+  --button-gap: var(--space-2);
+  --button-font-size: var(--size-body-sm);
+  --button-font-weight: var(--weight-ui);
+
+  /* Round icon buttons: carousel arrows, dialog close. */
+  --icon-button-size: var(--tap-min);
+  --icon-button-radius: var(--radius-pill);
+
+  /* Line icons: the step icons, the greenhouse metrics, the arrow. One
+     stroke, matched to the logo's hand drawn leaf outline. */
+  --icon-stroke: 1.5;
+}

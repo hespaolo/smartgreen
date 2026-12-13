@@ -1,0 +1,23 @@
+/* One of the two unit doors: a rounded panel in the unit's own scope. The
+   photograph fills it, the scrim runs up from the bottom, and the copy sits
+   at the foot. */
+.root {
+  position: relative;
+  background: var(--surface-page);
+  color: var(--text-body);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  min-height: 36rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: var(--space-10);
+}
+.media { position: absolute; inset: 0; opacity: 0.55; }
+.media :global(picture), .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+.grid { position: relative; display: flex; flex-direction: column; gap: var(--space-8); }
+.lead { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-10); }
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+.body { font-size: var(--size-body-lg); color: var(--paper-000); max-width: 34ch; }
+@media (max-width: 899px) {
+  .root { min-height: 30rem; padding: var(--space-8) var(--space-6); }
+  .lead { gap: var(--space-8); }
+}

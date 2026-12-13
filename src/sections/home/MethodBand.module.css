@@ -1,0 +1,85 @@
+.root { background: var(--surface-page); padding-block: var(--section-y); }
+.heading { font-size: var(--size-display-2); max-width: 14ch; margin-bottom: var(--heading-gap); }
+
+/* Desktop: sticky photograph left, steps right. */
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-16); }
+.media { position: relative; }
+.stage {
+  position: sticky; top: calc(var(--header-height) + var(--space-8));
+  aspect-ratio: 4 / 5; max-height: calc(100dvh - var(--header-height) - var(--space-16));
+  overflow: hidden; background: var(--surface-sunken);
+  border-radius: var(--radius-panel);
+}
+.frame {
+  position: absolute; inset: 0;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity var(--dur-slow) var(--ease-out), transform 1.2s var(--ease-out);
+}
+.frame[data-active] { opacity: 1; transform: scale(1); }
+.frame :global(picture), .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+.counter {
+  position: absolute; left: var(--space-5); bottom: var(--space-5);
+  font-family: var(--font-ui); font-size: var(--size-caption); font-weight: var(--weight-ui);
+  letter-spacing: var(--ls-eyebrow); color: var(--paper-000);
+  background: rgb(17 17 17 / 0.55); padding: var(--space-1) var(--space-3); border-radius: var(--radius-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.list { list-style: none; margin: 0; padding: 0; }
+.step {
+  position: relative;
+  display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: var(--space-6);
+  align-items: start;
+  min-height: 46vh; padding-block: var(--space-10);
+  opacity: 0.32;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.step:first-of-type { padding-top: 0; }
+/* The rail, one segment per step, from this marker down to the next. The
+   last step has none, so the line ends on the last marker. Segments above the
+   active step are solid. */
+.step:not(:last-of-type)::before {
+  content: "";
+  position: absolute; left: 1.375rem; width: 1px; transform: translateX(-50%);
+  top: calc(var(--space-10) + 2.75rem); bottom: calc(-1 * var(--space-10));
+  background: var(--border-hairline);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.step:first-of-type:not(:last-of-type)::before { top: 2.75rem; }
+.step[data-done]::before { background: var(--text-heading); }
+.step[data-done] { opacity: 0.6; }
+.step[data-active] { opacity: 1; }
+.marker {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--surface-page); color: var(--text-heading);
+  border: 1px solid var(--border-strong);
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.step[data-active] .marker { background: var(--text-heading); color: var(--surface-page); border-color: var(--text-heading); }
+.text { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-2); }
+.num {
+  font-family: var(--font-ui); font-size: var(--size-caption); font-weight: var(--weight-ui);
+  letter-spacing: var(--ls-eyebrow); color: var(--text-muted); font-variant-numeric: tabular-nums;
+}
+.label { font-size: var(--size-display-3); line-height: var(--lh-display); letter-spacing: var(--ls-display); }
+.body { font-size: var(--size-body-lg); color: var(--text-body); max-width: 40ch; }
+
+/* Phone: a vertical timeline. No photographs, no dimming, no sticky stage. */
+@media (max-width: 899px) {
+  .grid { grid-template-columns: 1fr; gap: 0; }
+  .media { display: none; }
+  .step, .step[data-done] { min-height: 0; padding-block: 0 var(--space-10); opacity: 1; gap: var(--space-5); }
+  .step:last-of-type { padding-bottom: 0; }
+  .label { font-size: var(--size-h1); }
+  .body { font-size: var(--size-body); }
+  .step:not(:last-of-type)::before { top: 2.75rem; bottom: 0; background: var(--text-heading); }
+  .marker { background: var(--text-heading); color: var(--surface-page); border-color: var(--text-heading); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame, .step, .marker, .step::before { transition: none; }
+  .frame { transform: none; }
+  .step { opacity: 1; }
+}

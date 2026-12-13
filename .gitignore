@@ -1,0 +1,40 @@
+# dependencies
+node_modules
+
+# build output
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# environment
+.env
+.env*.local
+
+# os
+.DS_Store
+
+# Image masters, roughly 68MB of PNG. Not committed: the AVIF and JPEG
+# derivatives under public/media ARE committed, so the site builds from a clean
+# clone. The masters are only needed to re-run scripts/images/build-derivatives.mjs,
+# and they can be regenerated from the prompts in scripts/images/sources.mjs.
+design-resources/generated
+
+# The team's original photographs (about 240MB of HEIC and JPEG) and the
+# named webp masters made from them by scripts/images/import-photos.mjs.
+# Like the generated masters, only the public/media derivatives are committed.
+# The catalogue that names every frame IS committed.
+design-resources/pics
+design-resources/video-team
+design-resources/photos/*.webp
+
+# Moodboard Figma: materiale di terzi, solo riferimento (vedi README).
+design-resources/figma-riferimenti/raw
+
+# end to end test output
+test-results
+playwright-report
+
+# graphify: versionati solo GRAPH_REPORT.md e graph.json, il resto si rigenera
+graphify-out/cache/
+graphify-out/graph.html

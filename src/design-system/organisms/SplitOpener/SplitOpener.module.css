@@ -1,0 +1,50 @@
+.root {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5);
+  padding-inline: var(--panel-inset);
+  /* The page's content column, so both halves start on the same line as
+     every section below them. */
+  --edge: max(var(--gutter), calc((100vw - var(--container-max)) / 2 - var(--panel-inset)));
+}
+.half {
+  display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: flex-end; gap: var(--space-5);
+  padding: var(--opener-top) var(--space-12) var(--opener-bottom) var(--edge);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-panel);
+  text-decoration: none;
+  transition: background-color var(--dur-base) var(--ease-standard);
+}
+.half.second { padding-left: var(--space-12); padding-right: var(--edge); }
+.second { background: var(--surface-quiet); }
+.half:hover { background: var(--paper-200); }
+.second:hover { background: var(--sky-200); }
+.title {
+  font-family: var(--font-display); font-size: var(--size-display-2);
+  line-height: var(--lh-display); letter-spacing: var(--ls-display);
+  color: var(--text-heading); max-width: 12ch;
+}
+.body { font-size: var(--size-body-lg); color: var(--text-body); max-width: 34ch; }
+.cta {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-ui); font-weight: var(--weight-ui);
+  font-size: var(--size-body-sm); color: var(--text-heading);
+  margin-top: var(--space-3);
+  padding-bottom: 0.3em; padding-right: 0.25em;
+}
+/* One rule under words and arrow, like every other arrow link. */
+.cta::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: currentColor;
+  transition: height var(--dur-fast) var(--ease-out);
+}
+.half:hover .cta::after { height: 2px; }
+.half:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .cta::after, .half { transition: none; }
+}
+@media (max-width: 899px) {
+  .root { grid-template-columns: 1fr; padding-inline: var(--panel-inset); }
+  .half, .half.second { padding: var(--section-y) var(--gutter); }
+}

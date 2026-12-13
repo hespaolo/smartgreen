@@ -1,0 +1,7 @@
+.root { display: flex; align-items: center; gap: var(--space-4); }
+.root.root { color: var(--text-muted); }
+.rule::after {
+  content: ""; flex: 1 1 auto; height: 1px;
+  background: var(--border-hairline);
+}
+.root[data-on-photo] { color: var(--paper-000); }

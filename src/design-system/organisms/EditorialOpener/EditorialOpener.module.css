@@ -1,0 +1,14 @@
+.root { padding-block: var(--opener-top) var(--opener-bottom); }
+.paper { background: var(--surface-page); }
+.quiet { background: var(--surface-quiet); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-12);
+  align-items: end;
+}
+.side { display: flex; flex-direction: column; gap: var(--space-6); padding-bottom: var(--space-3); }
+.lead { font-size: var(--size-body-lg); color: var(--text-body); max-width: 40ch; }
+@media (max-width: 899px) {
+  .grid { grid-template-columns: 1fr; gap: var(--space-8); align-items: start; }
+}

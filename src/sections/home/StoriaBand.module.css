@@ -1,0 +1,18 @@
+.heading { font-size: var(--size-display-3); max-width: 14ch; }
+.intro { font-size: var(--size-body-lg); color: var(--text-body); max-width: 42ch; margin-bottom: var(--space-16); }
+.axis {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  gap: var(--space-8); border-top: 1px solid var(--border-strong); padding-top: var(--space-6);
+}
+.stop { display: flex; flex-direction: column; gap: var(--space-3); }
+.year {
+  font-family: var(--font-ui); font-size: var(--size-caption);
+  font-weight: var(--weight-ui); letter-spacing: var(--ls-eyebrow);
+  color: var(--text-heading); font-variant-numeric: tabular-nums;
+}
+.label { font-size: var(--size-body-sm); color: var(--text-body); }
+@media (max-width: 899px) {
+  .axis { grid-auto-flow: row; gap: var(--space-6); }
+  .stop { border-top: 1px solid var(--border-hairline); padding-top: var(--space-4); }
+  .axis { border-top: 0; padding-top: 0; }
+}

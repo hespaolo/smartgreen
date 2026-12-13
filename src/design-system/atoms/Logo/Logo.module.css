@@ -1,0 +1,15 @@
+.mark {
+  display: inline-block;
+  flex: none;
+  -webkit-mask-image: var(--mark);
+  mask-image: var(--mark);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.ink { background-color: var(--ink-800); }
+.paper { background-color: var(--paper-000); }
+.current { background-color: currentColor; }

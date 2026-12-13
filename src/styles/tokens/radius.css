@@ -1,0 +1,13 @@
+/* Smart Green :: radius. One scale, applied consistently. */
+:root {
+  --radius-xs: 2px;
+  --radius-sm: 4px;   /* controls */
+  --radius-md: 8px;   /* cards */
+  --radius-lg: 14px;  /* modals */
+  --radius-xl: 22px;
+  --radius-pill: 999px; /* tags only */
+  /* The panel: hero, photographs, the unit doors and the footer are all
+     rounded set-in surfaces on one continuous page ground. */
+  --radius-panel: 1.5rem;
+  --radius-leaf: 22px 2px 22px 2px; /* decorative accent shapes, never text containers */
+}

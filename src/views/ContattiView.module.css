@@ -1,0 +1,52 @@
+.hero { background: var(--surface-page); padding-block: var(--opener-top) var(--opener-bottom); }
+.details { background: var(--surface-page); padding-block: 0 var(--section-y); }
+.grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-12); align-items: start; }
+.list { display: flex; flex-direction: column; margin: 0; }
+.row { padding-block: var(--space-6); border-top: 1px solid var(--border-hairline); }
+.row:last-child { border-bottom: 1px solid var(--border-hairline); }
+.body { margin: var(--space-3) 0 0; font-size: var(--size-body-lg); color: var(--text-body); max-width: 40ch; }
+.media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; }
+@media (max-width: 899px) { .grid { grid-template-columns: 1fr; } }
+
+/* Who to write to: round portraits, the same language as the team on
+   /storia, with the address under each name. */
+.people { background: var(--surface-page); padding-block: 0 var(--section-y); }
+.peopleHeading { font-size: var(--size-display-3); max-width: 16ch; margin-bottom: var(--heading-gap); }
+.cards {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-10) var(--space-6);
+}
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.avatar {
+  width: 7.5rem; height: 7.5rem; margin-bottom: var(--space-3);
+  border-radius: 50%; overflow: hidden;
+  background: var(--surface-sunken);
+  display: grid; place-items: center;
+}
+.avatar :global(picture), .avatar :global(img) {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.28) translateY(-10%);
+}
+.initials {
+  font-family: var(--font-heading); font-size: var(--size-h3);
+  color: var(--text-muted);
+}
+.name { font-family: var(--font-heading); font-size: var(--size-h3); color: var(--text-heading); }
+.role {
+  font-family: var(--font-ui); font-size: var(--size-micro);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mail { font-size: var(--size-body); color: var(--text-heading); overflow-wrap: anywhere; }
+/* An address the team has not confirmed yet, so nobody writes into the void. */
+.todo {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui); font-size: var(--size-caption);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+  border: 1px dashed var(--clay-500); color: var(--clay-700); background: var(--clay-050);
+}
+@media (max-width: 767px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-4); }
+  .avatar { width: 6rem; height: 6rem; }
+}

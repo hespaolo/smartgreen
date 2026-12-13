@@ -1,0 +1,43 @@
+/* The strip fades out at both edges instead of ending on a hard cut. */
+.marquee {
+  margin-top: var(--space-8);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* Sideways drags belong to the strip, vertical swipes to the page. */
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.marquee:active { cursor: grabbing; }
+/* Moved by PartnersMarquee, not by a CSS animation. */
+.track { display: flex; width: max-content; will-change: transform; }
+.logo, .placeholder { -webkit-user-drag: none; pointer-events: none; }
+.list { display: flex; align-items: center; gap: var(--space-16); padding-inline-end: var(--space-16); margin: 0; list-style: none; }
+.item { flex: none; display: flex; align-items: center; height: 56px; }
+.logo { height: 100%; width: auto; max-width: 180px; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
+/* TODO_CLIENT: stands in for a logo file. A plain name on a quiet tile, so it
+   cannot be mistaken for a real mark. */
+.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; min-width: 160px; padding-inline: var(--space-8);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+  color: var(--text-muted); font-family: var(--font-ui); font-size: var(--size-body-sm);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+}
+.names {
+  margin-top: var(--space-8); max-width: var(--measure-prose);
+  font-size: var(--size-caption); line-height: var(--lh-body); color: var(--text-muted);
+}
+.names a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 767px) {
+  .list { gap: var(--space-10); padding-inline-end: var(--space-10); }
+  .item { height: 44px; }
+  .placeholder { min-width: 128px; padding-inline: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee { cursor: auto; }
+  .track { width: auto; }
+  .track > [aria-hidden="true"] { display: none; }
+  .list { flex-wrap: wrap; justify-content: center; row-gap: var(--space-6); padding-inline: var(--gutter); }
+}

@@ -1,0 +1,15 @@
+.picture { display: block; width: 100%; height: 100%; }
+.img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* No blur placeholder: blur is not part of this brand. A flat ground holds
+   the space at zero bytes and zero layout shift. */
+.pending {
+  width: 100%; height: 100%;
+  background: var(--surface-sunken);
+  display: grid; place-items: center;
+  font-family: var(--font-ui);
+  font-size: var(--size-micro);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

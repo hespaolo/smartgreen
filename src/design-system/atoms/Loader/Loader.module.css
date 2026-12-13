@@ -1,0 +1,27 @@
+/* Fades in after the caller's delay, so a short wait never flashes it. */
+.root {
+  position: relative; display: block; flex: none;
+  opacity: 0; animation: sg-loader-in var(--dur-slow) var(--ease-out) forwards;
+}
+@keyframes sg-loader-in { to { opacity: 1; } }
+
+/* The frames sit on top of each other; each is visible for one twelfth of
+   the 1.8s cycle, staggered by its own delay. */
+.frame {
+  position: absolute; inset: 0;
+  opacity: 0; will-change: opacity;
+  animation: sg-loader-frame 1.8s steps(1, end) infinite;
+}
+@keyframes sg-loader-frame {
+  0% { opacity: 1; }
+  8.3333% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { animation: none; opacity: 1; }
+  .frame { animation: none; }
+  .frame:first-child { opacity: 1; }
+  .frame:not(:first-child) { display: none; }
+  .line { filter: none; }
+}

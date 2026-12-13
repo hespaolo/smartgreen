@@ -1,0 +1,92 @@
+.root { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 22rem);
+  gap: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  /* The rail bleeds to the viewport edge so a card can sit half off screen,
+     which is what tells a reader there is more to the right. */
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-block: var(--space-1);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail[data-dragging] { cursor: grabbing; scroll-snap-type: none; }
+.rail[data-dragging] * { pointer-events: none; }
+.rail:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.rail > * { scroll-snap-align: start; }
+
+.controls { display: flex; align-items: center; gap: var(--space-6); }
+
+/* A hairline with a thumb, not a filled progress track: it reports position,
+   it is not a measure of completion. */
+.track { flex: 1 1 auto; height: 1px; background: var(--border-hairline); position: relative; }
+.thumb {
+  position: absolute; top: -1px; height: 3px;
+  width: var(--w, 28%);
+  background: var(--brand-primary);
+  left: calc(var(--p, 0) * (100% - var(--w, 28%)));
+}
+
+.buttons { display: flex; gap: var(--space-2); flex: none; }
+.arrow {
+  width: var(--icon-button-size); height: var(--icon-button-size);
+  display: grid; place-items: center;
+  background: none; cursor: pointer;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--icon-button-radius);
+  color: var(--text-heading);
+  font-size: var(--size-body);
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              border-color var(--dur-fast) var(--ease-standard),
+              transform var(--dur-instant) var(--ease-standard);
+}
+.arrow:hover:not(:disabled) { background: var(--surface-sunken); border-color: var(--border-strong); }
+.arrow:active:not(:disabled) { transform: translateY(1px); }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rail { scroll-behavior: auto; }
+}
+
+/* Phone: no arrows, the thumb is the only control and it is a rounded bar on
+   a rounded track. The rail carries a tail of empty space, so the last card
+   can snap to the same left edge as the heading instead of stopping short. */
+@media (max-width: 767px) {
+  .rail {
+    --card: 78vw;
+    grid-auto-columns: var(--card);
+    padding-inline-end: calc(100vw - var(--card) - var(--gutter));
+    /* Snapping settles the flick; the platform keeps its own physics. */
+    scroll-snap-type: x mandatory;
+    scroll-behavior: auto;
+  }
+  .controls { gap: 0; }
+  .buttons { display: none; }
+  .track {
+    height: 4px; border-radius: var(--radius-pill);
+    background: var(--border-hairline); overflow: hidden;
+  }
+  .thumb {
+    top: 0; height: 4px; border-radius: var(--radius-pill);
+    background: var(--text-heading);
+  }
+}
+
+/* gridOnDesktop: every card visible, equal columns, no rail, no controls. */
+@media (min-width: 900px) {
+  .root[data-grid-desktop] .rail {
+    grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    overflow: visible; scroll-snap-type: none; cursor: auto;
+    margin-inline: 0; padding-inline: 0;
+  }
+  .root[data-grid-desktop] .controls { display: none; }
+}

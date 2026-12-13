@@ -1,0 +1,15 @@
+.root { max-width: 44rem; }
+/* Two columns, one vertical rhythm. Fields decide their own span. */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7, 1.75rem) var(--space-5); }
+.optional { color: var(--text-muted); font-weight: 400; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-top: var(--space-10); }
+/* The submit is the shared primary button, large (atoms/Button). */
+.status { margin: 0; font-size: var(--size-body-sm); color: var(--text-body); max-width: 44ch; }
+
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.sent { border-top: 1px solid var(--border-strong); padding-top: var(--space-6); max-width: 40rem; }
+.sentTitle { font-size: var(--size-h1); margin-bottom: var(--space-3); }
+
+@media (max-width: 599px) { .grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,20 @@
+.heading { font-size: var(--size-display-3); max-width: 18ch; margin-bottom: var(--heading-gap); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-10) var(--space-8);
+  align-items: start;
+}
+/* The stagger: alternate columns drop, which is what stops three equal
+   photographs reading as three equal cards. */
+.item { margin-top: calc(var(--offset) * var(--space-16)); display: flex; flex-direction: column; gap: var(--space-4); }
+.media { aspect-ratio: 4 / 5; background: var(--surface-sunken); border-radius: var(--radius-lg); overflow: hidden; }
+.meta { display: flex; align-items: baseline; gap: var(--space-4); }
+.year {
+  font-family: var(--font-ui); font-size: var(--size-micro);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-muted); flex: none; font-variant-numeric: tabular-nums;
+}
+.title { font-size: var(--size-h3); }
+.summary { font-size: var(--size-body-sm); color: var(--text-body); }
+@media (max-width: 899px) { .item { margin-top: 0; } }

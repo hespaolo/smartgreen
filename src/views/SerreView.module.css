@@ -1,0 +1,3 @@
+.page { background: var(--surface-page); padding-block: var(--opener-top) var(--section-y); }
+.page :global(.sg-statement) { margin-bottom: var(--space-4); }
+.lead { font-size: var(--size-body-lg); color: var(--text-body); max-width: 54ch; }

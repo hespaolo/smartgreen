@@ -1,0 +1,28 @@
+.list {
+  list-style: none; margin: var(--space-10) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 22rem)); gap: var(--space-5);
+}
+
+.card {
+  display: flex; flex-direction: column; width: 100%; text-decoration: none;
+  background: var(--surface-card); color: var(--text-heading);
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.card:hover { border-color: var(--border-strong); }
+.card:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+.photo { display: block; aspect-ratio: 4 / 3; width: 100%; }
+.photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.name {
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-ui); font-size: var(--size-body); font-weight: var(--weight-ui);
+}
+
+@media (max-width: 767px) {
+  .list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}

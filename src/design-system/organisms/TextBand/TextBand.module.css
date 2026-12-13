@@ -1,0 +1,6 @@
+.root { padding-block: var(--section-y); }
+.paper { background: var(--surface-page); }
+.quiet { background: var(--surface-quiet); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); }
+.heading { font-size: var(--size-display-3); max-width: 18ch; margin-bottom: var(--heading-gap); }
+.body { display: flex; flex-direction: column; gap: var(--space-6); }
+.body p { font-size: var(--size-body-lg); color: var(--text-body); max-width: 58ch; }

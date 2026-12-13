@@ -1,0 +1,99 @@
+/* One height, one hairline, one ring. */
+.field {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  min-width: 0; margin: 0; padding: 0; border: 0;
+  grid-column: 1 / -1;
+}
+.half { grid-column: span 1; }
+.label {
+  font-family: var(--font-ui); font-weight: var(--weight-ui);
+  font-size: var(--size-body-sm); color: var(--text-heading);
+  padding: 0; margin-bottom: var(--space-1);
+}
+.hint { margin: 0; font-size: var(--size-caption); color: var(--text-muted); }
+.error { margin: 0; font-size: var(--size-caption); color: var(--state-danger); font-weight: var(--weight-ui); }
+
+.control {
+  width: 100%; min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  font: inherit; font-size: var(--size-body); line-height: 1.4;
+  color: var(--text-heading);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+}
+.control::placeholder { color: var(--text-muted); }
+.control:hover { border-color: var(--ink-300); }
+.control:focus-visible { outline: none; border-color: var(--text-heading); box-shadow: 0 0 0 3px rgb(17 17 17 / 0.08); }
+.control[aria-invalid="true"] { border-color: var(--state-danger); }
+.area { resize: vertical; min-height: 8.5rem; }
+
+.selectWrap { position: relative; display: block; }
+.select { appearance: none; padding-right: var(--space-10); cursor: pointer; }
+.chevron { position: absolute; right: var(--space-4); top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); }
+
+/* Segmented control: a single hairline track, the chosen segment filled
+   with ink. The radios are real and keep their keyboard behaviour. */
+.track {
+  display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  padding: 3px; gap: 3px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+.track[data-invalid] { border-color: var(--state-danger); }
+.segment { position: relative; display: block; min-width: 0; }
+.segInput { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segLabel {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(3rem - 8px); padding-inline: var(--space-3);
+  border-radius: calc(var(--radius-md) - 2px);
+  font-family: var(--font-ui); font-size: var(--size-body-sm); font-weight: var(--weight-ui);
+  color: var(--text-body); text-align: center; line-height: 1.2;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.segInput:hover + .segLabel { color: var(--text-heading); }
+.segInput:checked + .segLabel { background: var(--text-heading); color: var(--surface-page); }
+.segInput:focus-visible + .segLabel { box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--text-heading); }
+
+/* Radio list: two columns on desktop, native inputs drawn as a hairline dot. */
+.radios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-6); }
+.radio { display: flex; align-items: center; gap: var(--space-3); min-height: 2rem; cursor: pointer; font-size: var(--size-body); color: var(--text-heading); }
+.radioInput { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dot {
+  flex: none; width: 1.125rem; height: 1.125rem; border-radius: 50%;
+  border: 1px solid var(--ink-300); background: var(--surface-card);
+  display: grid; place-items: center;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+.dot::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--text-heading); transform: scale(0); transition: transform var(--dur-fast) var(--ease-out); }
+.radio:hover .dot { border-color: var(--text-heading); }
+.radioInput:checked + .dot { border-color: var(--text-heading); }
+.radioInput:checked + .dot::after { transform: scale(1); }
+.radioInput:focus-visible + .dot { box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--text-heading); }
+.radios[data-invalid] .dot { border-color: var(--state-danger); }
+
+/* Checkbox, same drawing as the radio, square. */
+.check { display: flex; align-items: flex-start; gap: var(--space-3); cursor: pointer; }
+.checkInput { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box {
+  flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.15em; border-radius: var(--radius-xs);
+  border: 1px solid var(--ink-300); background: var(--surface-card); color: var(--surface-page);
+  display: grid; place-items: center;
+}
+.box svg { width: 0.85rem; height: 0.85rem; opacity: 0; }
+.checkInput:checked + .box { background: var(--text-heading); border-color: var(--text-heading); }
+.checkInput:checked + .box svg { opacity: 1; }
+.checkInput:focus-visible + .box { box-shadow: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--text-heading); }
+.checkInput[aria-invalid="true"] + .box { border-color: var(--state-danger); }
+.checkLabel { font-size: var(--size-body-sm); color: var(--text-body); line-height: var(--lh-body); }
+
+@media (max-width: 599px) {
+  .half { grid-column: 1 / -1; }
+  .radios { grid-template-columns: 1fr; }
+  .segLabel { padding-inline: var(--space-2); font-size: var(--size-caption); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control, .segLabel, .dot, .dot::after { transition: none; }
+}

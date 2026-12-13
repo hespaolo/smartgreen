@@ -1,0 +1,10 @@
+.root { background: var(--surface-page); padding-block: var(--section-y); }
+.grid {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-12); align-items: center;
+}
+.text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+.heading { font-size: var(--size-display-3); max-width: 12ch; }
+.body { font-size: var(--size-body-lg); color: var(--text-body); max-width: 38ch; }
+.media { aspect-ratio: 3 / 2; }
+@media (max-width: 899px) { .grid { grid-template-columns: 1fr; gap: var(--space-10); } }

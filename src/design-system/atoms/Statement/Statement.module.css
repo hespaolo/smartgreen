@@ -1,0 +1,8 @@
+/* Attribute selectors: (0,2,0), which beats the global .sg-statement at
+   (0,1,0) regardless of the order the two stylesheets land in. */
+.root { margin: 0; }
+.root[data-size="sm"] { font-size: var(--size-display-3); }
+.root[data-size="md"] { font-size: var(--size-display-2); }
+.root[data-size="lg"] { font-size: var(--size-display-1); }
+.root[data-tone="ink"] { color: var(--text-heading); }
+.root[data-tone="paper"] { color: var(--paper-000); }

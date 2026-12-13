@@ -1,0 +1,22 @@
+.root { background: var(--surface-page); padding-block: var(--section-y); }
+.heading { font-size: var(--size-display-3); max-width: 16ch; margin-bottom: var(--heading-gap); }
+.list { border-top: 1px solid var(--border-strong); }
+/* One hairline family, under each row. Never a border on both edges. */
+.row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-6);
+  align-items: baseline;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.year {
+  font-family: var(--font-ui); font-size: var(--size-caption);
+  letter-spacing: var(--ls-eyebrow); color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.title { font-family: var(--font-heading); font-size: var(--size-h3); color: var(--text-heading); }
+.note { font-size: var(--size-body-sm); color: var(--text-body); }
+@media (max-width: 767px) {
+  .row { grid-template-columns: 1fr; gap: var(--space-2); }
+}

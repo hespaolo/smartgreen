@@ -1,0 +1,25 @@
+.root { padding-block: var(--section-y); position: relative; }
+.root > :global(.sg-eyebrow) { margin-bottom: var(--space-8); }
+
+/* Any band with a ground of its own is a rounded panel set into the page,
+   never a full-width stripe: one continuous ground, docs/product.md. */
+.paper { background: var(--surface-page); }
+.quiet { background: var(--surface-quiet); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); }
+.brand { background: var(--surface-brand); color: var(--text-on-brand); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); }
+.inverse { background: var(--surface-inverse); color: var(--text-on-inverse); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); }
+/* Headings and links read the parent brand's ink by default, which on the
+   inverse ground is the ground itself. */
+.inverse :where(h1, h2, h3, a) { color: var(--text-on-inverse); }
+/* A photo band carries its own <img> and sets its own padding. */
+.photo { padding-block: 0; background: var(--surface-sunken); }
+
+/* The heading row: heading left, the band's one link top right. Same row on
+   a phone, so the link never falls to the bottom of the band. */
+.head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6);
+  margin-bottom: var(--heading-gap);
+}
+.headMain { flex: 1 1 0; min-width: 0; }
+.headMain > :is(h1, h2) { margin-bottom: 0; }
+.cta { flex: none; white-space: nowrap; }
+@media (max-width: 767px) { .head { gap: var(--space-4); } }

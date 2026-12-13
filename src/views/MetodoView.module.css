@@ -1,0 +1,9 @@
+.hero { background: var(--surface-page); padding-block: var(--opener-top) var(--opener-bottom); }
+.hero :global(.sg-statement) { margin-bottom: var(--space-8); }
+.lead { font-size: var(--size-body-lg); color: var(--text-body); max-width: 58ch; }
+.media { aspect-ratio: 21 / 9; background: var(--surface-sunken); margin: var(--panel-inset) var(--panel-inset) 0; border-radius: var(--radius-panel); overflow: hidden; }
+.updated {
+  display: flex; align-items: baseline; gap: var(--space-3);
+  font-size: var(--size-caption); color: var(--text-muted);
+}
+@media (max-width: 767px) { .media { aspect-ratio: 3 / 2; } }

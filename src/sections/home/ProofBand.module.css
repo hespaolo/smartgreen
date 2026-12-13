@@ -1,0 +1,20 @@
+.root { background: var(--surface-page); }
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--size-display-2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  max-width: 9ch;
+}
+/* The body sits in the right half under the heading row, so the heading
+   still reads alone on the left. */
+.side { display: flex; flex-direction: column; gap: var(--space-6); width: min(100%, 46ch); margin-left: auto; }
+.body { font-size: var(--size-body-lg); color: var(--text-body); max-width: 46ch; }
+.note {
+  font-size: var(--size-caption); color: var(--text-muted); max-width: 46ch;
+  border-left: 1px solid var(--border-hairline);
+  padding-left: var(--space-4);
+}
+@media (max-width: 899px) {
+  .side { width: auto; margin-left: 0; }
+}

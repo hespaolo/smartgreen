@@ -1,0 +1,124 @@
+/* The three canonical lines, side by side on the brand ground, the same
+   panel the homepage uses for its purpose band. */
+.words {
+  background: var(--surface-brand); color: var(--text-on-brand);
+  margin: var(--panel-inset) var(--panel-inset) 0;
+  border-radius: var(--radius-panel);
+  padding-block: var(--section-y);
+}
+.inner {
+  width: 100%; max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto; padding-inline: var(--gutter);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-12);
+}
+.item { display: flex; flex-direction: column; gap: var(--space-5); }
+.item :global(.sg-eyebrow) { color: var(--ink-600); }
+
+/* Shared head for the reference sections below the three lines. */
+.section { background: var(--surface-page); padding-top: var(--section-y); }
+.head { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-10); max-width: 52ch; }
+.heading { font-size: var(--size-display-3); line-height: var(--lh-display); color: var(--text-heading); }
+.lead { font-size: var(--size-body-lg); color: var(--text-body); }
+
+/* The three marks. One card shape, three grounds: the parent on the book's
+   sky, the units on their own scope, which repaints the semantic aliases. */
+.marks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+.marks > li { display: flex; }
+.marks > li > * { flex: 1; display: flex; }
+.markCard {
+  flex: 1; display: flex; flex-direction: column;
+  border-radius: var(--radius-panel); overflow: hidden;
+}
+.markParent { background: var(--surface-brand); color: var(--text-on-brand); }
+.markUnit { background: var(--surface-brand); color: var(--text-body); }
+.markStage {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3; padding: var(--space-6);
+}
+.markText {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3);
+  padding: 0 var(--space-8) var(--space-8); margin-top: auto;
+}
+.markName { font-size: var(--size-h3); color: var(--text-heading); }
+.markParent .markName { color: var(--text-on-brand); }
+.markBody { font-size: var(--size-body); flex: 1; }
+.markParent .markBody { color: var(--ink-600); }
+.markLink {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  min-height: var(--tap-min); margin-top: var(--space-2);
+  color: var(--text-heading); text-decoration: underline; text-underline-offset: 0.25em;
+  font-family: var(--font-ui); font-size: var(--size-body-sm);
+}
+.markParent .markLink { color: var(--text-on-brand); }
+.markFormat {
+  font-size: var(--size-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  text-decoration: none; opacity: 0.7;
+}
+
+/* Colours: the parent's five across the top, the two units side by side
+   underneath, each with its pair. */
+.colourGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-10) var(--space-6); }
+.colourGroup { display: flex; flex-direction: column; gap: var(--space-4); }
+.colourWide { grid-column: 1 / -1; }
+.colourGroup :global(.sg-eyebrow) { color: var(--text-muted); }
+.swatches {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4);
+}
+.colourWide .swatches { grid-template-columns: repeat(5, 1fr); }
+
+/* Typefaces: a specimen each, the glyphs set in the face itself. */
+.faces { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.face {
+  display: flex; flex-direction: column; gap: var(--space-6);
+  background: var(--surface-quiet); color: var(--text-heading);
+  border-radius: var(--radius-panel); padding: var(--space-10) var(--space-8);
+}
+.glyphs { font-size: clamp(5rem, 12vw, 9rem); line-height: 0.9; color: var(--text-heading); }
+.faceText { display: flex; flex-direction: column; gap: var(--space-3); }
+.faceName { font-family: inherit; font-size: var(--size-h3); }
+.faceRole { font-family: var(--font-body); font-size: var(--size-body); color: var(--text-body); max-width: 40ch; }
+.alphabet { font-size: var(--size-body); line-height: 1.6; color: var(--text-body); overflow-wrap: anywhere; }
+
+/* Rules, numbered, two columns on wide screens. */
+.rules {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--space-12);
+}
+.rule {
+  display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--size-body-lg); color: var(--text-body);
+}
+.ruleNum { font-family: var(--font-ui); font-size: var(--size-body-sm); letter-spacing: var(--ls-eyebrow); color: var(--text-muted); padding-top: 0.2em; }
+
+/* The book itself, in the apricot panel. */
+.book { background: var(--surface-page); padding-block: var(--section-y); }
+.bookPanel {
+  background: var(--clay-050); color: var(--ink-900);
+  border-radius: var(--radius-panel);
+  padding: var(--space-16) clamp(var(--space-6), 5vw, var(--space-16));
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5);
+}
+.bookHeading { font-size: var(--size-display-3); line-height: var(--lh-display); color: inherit; }
+.bookBody { font-size: var(--size-body-lg); max-width: 46ch; }
+/* The shared primary button, kept in ink on the apricot ground. */
+.download { margin-top: var(--space-2); background: var(--ink-900); color: var(--paper-000); }
+.download:hover { background: var(--ink-800); }
+.meta { font-size: var(--size-caption); color: var(--text-muted); }
+
+@media (max-width: 1099px) {
+  .colourWide .swatches { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 899px) {
+  .inner { grid-template-columns: 1fr; gap: var(--space-10); }
+  .marks, .faces, .rules { grid-template-columns: 1fr; }
+  .colourGrid { grid-template-columns: 1fr; }
+  .swatches, .colourWide .swatches { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .markText { padding: 0 var(--space-5) var(--space-6); }
+  .face { padding: var(--space-8) var(--space-5); border-radius: var(--radius-lg); }
+  .markCard { border-radius: var(--radius-lg); }
+  .rule { grid-template-columns: 2.25rem 1fr; font-size: var(--size-body); }
+  .bookPanel { padding: var(--space-10) var(--space-5); border-radius: var(--radius-lg); }
+}

@@ -1,0 +1,257 @@
+/* Smart Green :: base. Element defaults and the three brand utility classes. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* In-page anchors land below the sticky header, not under it. */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-height); }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: var(--lh-body);
+  font-weight: var(--weight-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Film grain over the whole document, photographs included. The brand book's
+   grounds are grainy (p.8, p.13, p.18), and the grain also ties the team's
+   phone photos to the camera ones. One 37KB tile, anchored to the document
+   so it scrolls with the page like grain printed on paper, and
+   pointer-events: none so it can sit above everything without taking a
+   click. Overlay blending keeps whites white and blacks black, so text
+   contrast barely moves; scripts/check/contrast-on-photo.mjs measures it. */
+body { position: relative; }
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: url("/brand/grain.png") repeat;
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: var(--grain-opacity, 0.12);
+}
+@media print { body::after { display: none; } }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-display);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--text-heading);
+  text-wrap: balance;
+}
+h1 { font-size: var(--size-h1); }
+h2 { font-size: var(--size-h2); }
+h3 { font-size: var(--size-h3); }
+h4 { font-size: var(--size-h4); }
+
+p { margin: 0; max-width: var(--measure-prose); text-wrap: pretty; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--text-link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+img, svg, picture { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--sky-300); color: var(--ink-900); }
+[data-brand="greenspace"] ::selection { background: var(--sand-500); color: var(--space-900); }
+
+/* The uppercase tracked section marker. BOOK: labels are set in Prompt. */
+.sg-eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--size-eyebrow);
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* The brand's loudest voice. Serif, capped measure so lines stack two or
+   three deep, as the Vision and Mission pages do. BOOK p.22-24. */
+.sg-statement {
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  font-size: var(--size-display-2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  max-width: var(--measure-statement);
+  color: var(--text-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* The only gradient in this brand. */
+.sg-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-photo);
+  pointer-events: none;
+}
+.sg-scrim-top { transform: scaleY(-1); }
+
+/* The book's grounds carry visible film grain. One tiled tile, under 2KB,
+   fixed and pointer-events-none so it never repaints on scroll. */
+.sg-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: var(--grain-url);
+  background-size: 128px 128px;
+  mix-blend-mode: multiply;
+}
+[data-brand="greenspace"] .sg-grain { mix-blend-mode: screen; opacity: 0.22; }
+
+/* Scroll reveal. Motivated: it sequences a band's content so the eye lands on
+   the statement before the supporting copy. Collapses to static under
+   prefers-reduced-motion because every duration token zeroes. */
+.sg-reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger));
+}
+.sg-reveal[data-revealed="true"] { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sg-reveal { opacity: 1; transform: none; }
+}
+
+.sg-visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: absolute; left: var(--gutter); top: -3rem; z-index: 100;
+  background: var(--ink-900); color: var(--paper-000);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-ui); font-size: var(--size-body-sm);
+  text-decoration: none; border-radius: var(--radius-sm);
+  transition: top var(--dur-fast) var(--ease-standard);
+}
+.skip:focus { top: var(--space-3); }
+
+/* Switching language is a real navigation: the two locales have separate root
+   layouts, so the document is replaced rather than patched. A cross document
+   view transition hides that: the outgoing page dissolves into the incoming
+   one instead of flashing white, and ScrollReset puts the reader back where
+   they were. Browsers without it simply navigate as before.
+
+   This only ever fires on a full document navigation; the router's own
+   in-app moves are untouched. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Page to page: a slow, light dissolve. The leaving page dims under a thin,
+   semi transparent veil with a whisper of moving grain, and the arriving page
+   surfaces through it as the veil thins out. The page never disappears and
+   the grain never takes over: it is a breath between pages, not an effect.
+   The grain is the same tile as the document's own, so it reads as paper. */
+.sg-page { animation: sg-page-in 900ms var(--ease-out) both; }
+@keyframes sg-page-in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+html[data-leaving] .sg-page {
+  opacity: 0.35;
+  transition: opacity 560ms var(--ease-standard);
+}
+
+.sg-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  pointer-events: none;
+  background: var(--surface-page);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1000ms var(--ease-out), visibility 0s 1000ms;
+}
+.sg-veil::before {
+  content: "";
+  position: absolute;
+  inset: -160px;
+  background: url("/brand/grain.png") repeat;
+  background-size: 160px 160px;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  animation: sg-noise 360ms steps(1) infinite;
+}
+[data-brand] .sg-veil::before { mix-blend-mode: screen; }
+html[data-leaving] .sg-veil {
+  opacity: 0.5;
+  visibility: visible;
+  transition: opacity 560ms var(--ease-standard), visibility 0s;
+}
+/* Opening splash: the sketch mark holds the home page for 1.5s, then the
+   ground lifts. Off unless RootShell's SPLASH_GATE switches it on, so a page
+   without scripts never shows it. */
+.sg-splash { display: none; }
+html[data-splash="on"] .sg-splash {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: grid; place-items: center;
+  background: var(--surface-page); color: var(--text-heading);
+  animation: sg-splash-out 400ms var(--ease-standard) 1500ms forwards;
+}
+@keyframes sg-splash-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* The long wait. Most swaps land inside the dissolve and never show it; one
+   that outlasts it by a beat gets the sketch mark in the middle of the page. */
+.sg-page-loader {
+  position: fixed; inset: 0; z-index: 2147482001;
+  display: grid; place-items: center;
+  pointer-events: none; color: var(--text-heading);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-standard), visibility 0s var(--dur-base);
+}
+html[data-leaving] .sg-page-loader {
+  opacity: 1; visibility: visible;
+  transition: opacity var(--dur-slow) var(--ease-out) 1000ms, visibility 0s 1000ms;
+}
+@keyframes sg-noise {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-53px, 31px); }
+  50% { transform: translate(41px, -67px); }
+  75% { transform: translate(-29px, -43px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-page { animation: none; }
+  html[data-leaving] .sg-page { opacity: 1; transition: none; }
+  .sg-veil { display: none; }
+}
+
+/* Line icons take their stroke from one token (tokens/components.css), so a
+   heavier or lighter icon set is a one value change. The CSS property wins
+   over the stroke-width attribute each path carries. */
+.sg-icon :is(path, circle, line, rect, polyline, ellipse) { stroke-width: var(--icon-stroke); }
+
+/* A greenhouse page (SerraView) is its 3D model, full screen under the
+   header: no footer below it. */
+html:has(#sec-96-serra) #sec-footer { display: none; }

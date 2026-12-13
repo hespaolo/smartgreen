@@ -1,0 +1,18 @@
+.root {
+  width: 1.375em; height: 0.75em;
+  flex: none;
+  overflow: visible;
+  fill: none; stroke: currentColor;
+  stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.left { transform: scaleX(-1); }
+/* On hover the head travels and the shaft stretches with it, so the arrow
+   reads as reaching forward rather than the whole glyph sliding. */
+.shaft { transform-origin: 1px 6px; transition: transform var(--dur-fast) var(--ease-out); }
+.head { transition: transform var(--dur-fast) var(--ease-out); }
+:global(a:hover) .root .shaft, :global(button:hover) > .root .shaft { transform: scaleX(1.18); }
+:global(a:hover) .root .head, :global(button:hover) > .root .head { transform: translateX(3.4px); }
+@media (prefers-reduced-motion: reduce) {
+  .shaft, .head { transition: none; }
+}

@@ -1,0 +1,3 @@
+.root { border: 0; height: 1px; margin: 0; width: 100%; }
+.quiet { background: var(--border-hairline); }
+.strong { background: var(--border-strong); }

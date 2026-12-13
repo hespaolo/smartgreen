@@ -1,0 +1,8 @@
+#!/bin/sh
+# Before every commit: build the static site (which runs `npm run check`) and
+# run the end to end tests against it. A failure blocks the commit.
+# Skip in an emergency with `git commit --no-verify`.
+set -e
+echo "pre-commit: build e test end to end (circa 2 minuti)"
+npm run -s build > /tmp/sg-precommit-build.log 2>&1 || { tail -40 /tmp/sg-precommit-build.log; echo "pre-commit: la build è fallita"; exit 1; }
+npx playwright test || { echo "pre-commit: test falliti, commit bloccato (dettagli sopra)"; exit 1; }

@@ -1,0 +1,146 @@
+/* The wipe on the phone header animates this; registered so the browser
+   can interpolate it as a length. */
+@property --reveal {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 140%;
+}
+
+.root {
+  background: var(--surface-page);
+  /* Sticky and always on screen at desktop, by client request (October
+     2026). Solid, not translucent, no blur. Sticky rather than fixed, so it
+     keeps its place in the flow and nothing below jumps.
+     Raised above the drawer and its scrim so the toggle stays tappable while
+     the menu is open: the thing that opened it has to be able to close it. */
+  position: sticky; top: 0;
+  z-index: 50;
+}
+.bar {
+  height: var(--header-height);
+  display: flex; align-items: center; gap: var(--space-10);
+}
+.brand {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  text-decoration: none; flex: none;
+}
+.wordmark {
+  font-family: var(--font-heading);
+  font-size: var(--size-h3);
+  color: var(--text-heading);
+  line-height: 1;
+  white-space: nowrap;
+}
+.nav { flex: 1 1 auto; }
+.end { display: flex; align-items: center; gap: var(--space-6); flex: none; }
+
+/* An action link, not a filled button. Every site in the research puts
+   contact in the corner rather than making it a primary CTA. */
+.action {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  font-family: var(--font-ui); font-size: var(--size-body-sm);
+  font-weight: var(--weight-ui); color: var(--text-heading);
+  text-decoration: none; white-space: nowrap;
+  padding-bottom: 0.3em; padding-right: 0.25em;
+}
+/* The same single rule as SmartLink's text variant: words and arrow are one piece. */
+.action::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: currentColor;
+  transition: height var(--dur-fast) var(--ease-out);
+}
+.action:hover::after { height: 2px; }
+.action { transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear 0s; }
+/* On the homepage the hero carries the same button. The header's copy stays
+   out of sight while the hero's is on screen, and fades in once it is not
+   (HeroCtaWatch sets data-hero-cta). Decided in CSS from the page itself, so
+   the first paint is already right. */
+:global(html:has(#btn-01-preventivo):not([data-hero-cta="out"])) .action {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+
+@media (max-width: 1023px) {
+  .nav, .end { display: none; }
+  .bar { justify-content: space-between; gap: var(--space-4); }
+  /* Phones: sticky, and out of the way while reading down. Sticky rather
+     than fixed, so it keeps its place in the flow and nothing below jumps.
+ *
+     The bar is wiped by a soft transparency edge rather than moved. Leaving,
+     the edge climbs from the bottom to the top, so the bottom goes first;
+     returning, it runs from the top down, so the top comes back first. One
+     animatable property, --reveal, is the position of that edge: at 0% the
+     whole bar is transparent, at 140% it is fully drawn (the extra 40% is
+     the feather). Visibility follows so a faded bar never takes a tap. */
+  .root {
+    position: sticky; top: 0;
+    --reveal: 140%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--reveal) - 40%), transparent var(--reveal));
+    mask-image: linear-gradient(to bottom, #000 calc(var(--reveal) - 40%), transparent var(--reveal));
+    transition:
+      --reveal 1000ms var(--ease-out),
+      opacity 1000ms var(--ease-out),
+      visibility 0s linear 0s;
+  }
+  :global(html[data-header="hidden"]) .root {
+    --reveal: 0%;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      --reveal 900ms var(--ease-standard),
+      opacity 900ms var(--ease-standard),
+      visibility 0s linear 900ms;
+  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .root, :global(html[data-header="hidden"]) .root { transition: none; }
+}
+@media (min-width: 1024px) {
+  .bar > :global(.mobile-nav) { display: none; }
+}
+
+/* Below the sticky bar, a feather of the page ground, so content passing
+   under it fades out instead of being cut along a hard edge. Eased stops,
+   because a straight two-stop gradient shows its own edge where it ends.
+   Read from the scope, so it is paper, umber or moss with the page. */
+.root::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: var(--space-5);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--surface-page) 0%,
+    color-mix(in srgb, var(--surface-page) 82%, transparent) 22%,
+    color-mix(in srgb, var(--surface-page) 52%, transparent) 50%,
+    color-mix(in srgb, var(--surface-page) 20%, transparent) 78%,
+    transparent 100%
+  );
+}
+/* On phones the bar carries the wipe mask, which clips anything outside its
+   box. So the box grows by the feather's height (padding, taken back by a
+   negative margin, so nothing below moves), the ground is painted only
+   behind the bar, and the feather sits inside the box, where the mask keeps
+   it and wipes it with the bar. The grown strip lets taps through. */
+@media (max-width: 1023px) {
+  .root {
+    padding-bottom: var(--space-5);
+    margin-bottom: calc(-1 * var(--space-5));
+    background: linear-gradient(var(--surface-page), var(--surface-page)) top / 100% calc(100% - var(--space-5)) no-repeat;
+    pointer-events: none;
+  }
+  .root > * { pointer-events: auto; }
+  .root::after { top: auto; bottom: 0; }
+}
+/* At the top of the page nothing has passed under the bar yet, so the
+   feather would only veil the hero. It fades in over the first scroll. */
+@supports (animation-timeline: scroll()) {
+  .root::after {
+    animation: header-feather linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+}
+@keyframes header-feather { from { opacity: 0; } to { opacity: 1; } }

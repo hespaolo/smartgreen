@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "siteName": "SmartGreen",
+    "serre": {
+      "title": "Serre",
+      "description": "Le nostre serre in 3D: scegline una e guardala da lontano, in sezione o da vicino."
+    },
+    "serraTerra1": {
+      "title": "Terra 1",
+      "description": "La serra Terra 1 in 3D: girala, guardala in sezione e avvicinati alle radici."
+    },
+    "terra": {
+      "title": "Terra",
+      "description": "SmartGreen Terra: idroponica, aeroponica e un algoritmo che prevede la crescita delle piante."
+    },
+    "home": {
+      "title": "SmartGreen",
+      "description": "Agritech e vertical farming al Politecnico di Torino."
+    },
+    "progetti": {
+      "title": "Progetti",
+      "description": "Il metodo di coltivazione, i prototipi e le competizioni."
+    },
+    "storia": {
+      "title": "La storia",
+      "description": "Fondazione, tappe e competizioni, in ordine di data."
+    },
+    "spazio": {
+      "title": "Spazio",
+      "description": "SmartGreen Space: regolite marziana simulata e un algoritmo che impara quando un suolo diventa fertile."
+    },
+    "unisciti": {
+      "title": "Unisciti a noi",
+      "description": "Entra nel team oppure sostieni il lavoro come partner."
+    },
+    "contatti": {
+      "title": "Contatti",
+      "description": "Dove siamo, quando ci trovi e come scriverci."
+    },
+    "metodo": {
+      "title": "Il metodo",
+      "description": "Come funziona l'impianto e su quali basi poggiano le nostre affermazioni."
+    },
+    "brand": {
+      "title": "Linee guida del marchio",
+      "description": "Payoff, vision, mission e brand book di SmartGreen."
+    }
+  },
+  "nav": {
+    "progetti": "Progetti",
+    "storia": "La storia",
+    "serre": "Serre",
+    "serraTerra1": "Terra 1",
+    "terra": "Terra",
+    "spazio": "Spazio",
+    "unisciti": "Unisciti a noi",
+    "contatti": "Contatti",
+    "metodo": "Il metodo",
+    "menu": "Menu",
+    "close": "Chiudi",
+    "skip": "Vai al contenuto",
+    "current": "Pagina corrente",
+    "brand": "Linee guida"
+  },
+  "brand": {
+    "payoff": "Agritech & vertical farming",
+    "unit": "SmartGreen Space",
+    "affiliation": "Politecnico di Torino"
+  },
+  "cta": {
+    "joinTeam": "Entra nel team",
+    "quote": "Collabora con noi"
+  },
+  "form": {
+    "required": "Campo obbligatorio",
+    "invalidEmail": "Controlla l'indirizzo email",
+    "optional": "facoltativo",
+    "choose": "Scegli",
+    "sending": "Invio in corso",
+    "sentTitle": "Richiesta inviata",
+    "sentBody": "Grazie. Ti rispondiamo appena possibile all'indirizzo che ci hai lasciato.",
+    "error": "Qualcosa non ha funzionato. Riprova tra poco, oppure scrivici dalla pagina contatti.",
+    "notConfigured": "Il modulo non è ancora collegato: stiamo attivando l'invio. Nel frattempo scrivici dalla pagina contatti."
+  },
+  "sec_01_hero": {
+    "eyebrow": "Agritech & vertical farming",
+    "statement": "Nutriamo talenti, sfamiamo il futuro",
+    "cta": "Chi siamo",
+    "imageAlt": "Piante di fragola con i primi frutti in una vasca idroponica"
+  },
+  "sec_02_purpose": {
+    "statement": "Il futuro a misura di Natura",
+    "body": "Noi di SmartGreen crediamo in un futuro utopico in cui l'agricoltura viene decentralizzata e consuma meno risorse per sfamare sempre più persone, il tutto producendo ortaggi e frutta veramente gustosi e nutritivi."
+  },
+  "sec_03_pillars": {
+    "heading": "Cinque parole per un futuro che si può abitare.",
+    "carouselLabel": "I valori di SmartGreen",
+    "prev": "Scorri indietro",
+    "next": "Scorri avanti",
+    "items": {
+      "vivibilita": {
+        "name": "Vivibilità",
+        "body": "Città che tornano a bere. Prato e radici dove adesso c'è asfalto."
+      },
+      "resilienza": {
+        "name": "Resilienza",
+        "body": "Raccolti che non dipendono più dall'annata: dentro la serra il clima lo scriviamo noi."
+      },
+      "foodSecurity": {
+        "name": "Food Security",
+        "body": "Un orto all'ultimo piano, e la cena che arriva da due isolati più in là."
+      },
+      "natura": {
+        "name": "Natura",
+        "body": "Micelio, radici, acqua, luce. Il sistema più antico che conosciamo, e il migliore."
+      },
+      "tecnologia": {
+        "name": "Tecnologia",
+        "body": "Sensori, pompe, LED, bracci robot. Gli strumenti per rimetterlo in piedi ovunque."
+      }
+    },
+    "cta": "Chi siamo"
+  },
+  "sec_04_method": {
+    "eyebrow": "Come coltiviamo",
+    "heading": "Il nostro processo",
+    "steps": {
+      "s1": {
+        "label": "Germinazione",
+        "body": "La prima fase è la più delicata, scegliamo con cura il substrato a seconda della tipologia di sistema per garantire il maggior tasso di germinazione.",
+        "imageAlt": "Vassoio alveolare di substrato visto dall'alto, con un germoglio in quasi ogni cella"
+      },
+      "s2": {
+        "label": "Trapianto",
+        "body": "Alcune piante non vengono prodotte da seme ma da talea o tramite stoloni, come le fragole, noi le facciamo germinare in terra e poi le trasferiamo.",
+        "imageAlt": "Mani con i guanti trapiantano le piantine di fragola nella vasca idroponica, sotto le luci LED"
+      },
+      "s3": {
+        "label": "Ciclo chiuso",
+        "body": "Acqua e nutrienti rimangono in un impianto a ciclo chiuso, nessuna goccia d'acqua e di nutriente viene sprecata.",
+        "imageAlt": "Piantine di fragola nella vasca idroponica a ciclo chiuso, dentro la camera di coltivazione"
+      },
+      "s4": {
+        "label": "Raccolta",
+        "body": "Si raccoglie in serra, a pochi metri da chi mangerà.",
+        "imageAlt": "Una fragola matura sulla pianta, pronta per la raccolta"
+      }
+    },
+    "cta": "Progetti",
+    "ctaMethod": "Il metodo",
+    "imageAlt": "Mani che curano le piante di fragola in una vasca idroponica"
+  },
+  "sec_05_proof": {
+    "heading": "Ciclo chiuso",
+    "body": "L'acqua che le piante non bevono torna indietro, si filtra e riparte. Per tutto il ciclo l'impianto non manda niente fuori: la stessa acqua continua a girare.",
+    "note": "Le basi di calcolo di ogni dato che pubblichiamo stanno sulla pagina del metodo, per esteso.",
+    "cta": "Il metodo"
+  },
+  "sec_06_projects": {
+    "heading": "Quello che abbiamo già messo in piedi.",
+    "empty": "TODO_CLIENT: elenco prototipi, competizioni e build in corso.",
+    "cta": "Progetti"
+  },
+  "sec_07_storia": {
+    "heading": "Come ci siamo arrivati.",
+    "body": "Fondazione, prototipi, competizioni. Ogni voce porta il suo anno.",
+    "empty": "TODO_CLIENT: tappe datate, dalla fondazione a oggi.",
+    "cta": "La storia"
+  },
+  "sec_08_greenspace": {
+    "eyebrow": "SmartGreen Space",
+    "statement": "Rendere fertile il suolo di Marte",
+    "body": "L'unità che studia la regolite marziana simulata: cosa aggiungere, e quanto, perché diventi un suolo in cui una pianta cresce.",
+    "cta": "Spazio",
+    "imageAlt": "Camera di crescita sigillata, illuminata da una sola sorgente"
+  },
+  "sec_13_terra": {
+    "statement": "Radici nell'acqua, previsioni nei dati",
+    "body": "Progetti che si focalizzano su applicazioni prevalentemente terrestri, andando ad adattare il sistema produttivo al cambiamento climatico.",
+    "cta": "Terra",
+    "imageAlt": "Foglie di fragola in controluce sotto le barre LED"
+  },
+  "sec_09_where": {
+    "heading": "Dove ci trovi",
+    "body": "TODO_CLIENT: edificio, aula e orario della riunione settimanale. Le porte sono aperte.",
+    "cta": "Contatti",
+    "imageAlt": "Il prototipo in teca nell'atrio vetrato del campus"
+  },
+  "sec_10_involved": {
+    "heading": "Due modi per costruirlo con noi.",
+    "team": {
+      "name": "Unisciti al team",
+      "body": "Apriamo le candidature a ogni semestre. Non serve esperienza: serve voglia di fare.",
+      "cta": "Unisciti a noi"
+    },
+    "partner": {
+      "name": "Hai un progetto",
+      "body": "Impianti fuori suolo su misura, consulenza e ricerca per aziende e istituzioni.",
+      "cta": "Unisciti a noi"
+    }
+  },
+  "sec_11_partners": {
+    "eyebrow": "Collaborano con noi",
+    "intro": "Aziende e istituzioni che collaborano con Smart Green:",
+    "relationship": "TODO_CLIENT: come si descrive il rapporto con ciascun sostenitore.",
+    "quantifier": "TODO_CLIENT: numero di sostenitori e natura del supporto."
+  },
+  "footer": {
+    "navHeading": "Naviga",
+    "contactHeading": "Contatti",
+    "legalHeading": "Informazioni",
+    "affiliation": "Team studentesco del Politecnico di Torino.",
+    "imagery": "Le fotografie sono del team SmartGreen. Alcune immagini dell'unità spazio e il video di apertura sono generati a partire dalle nostre foto.",
+    "language": "Lingua",
+    "privacy": "Privacy",
+    "credits": "Crediti",
+    "rights": "SmartGreen"
+  },
+  "pages": {
+    "serre": {
+      "statement": "Le nostre serre",
+      "lead": "Scegli quale serra vuoi visionare.",
+      "pickLabel": "Le serre",
+      "greenhouses": {
+        "terra-1": "Terra 1"
+      },
+      "back": "Tutte le serre",
+      "inRange": "in intervallo",
+      "outOfRange": "fuori intervallo",
+      "module3d": {
+        "ui": {
+          "viewsLabel": "Livello di zoom",
+          "views": {
+            "esterno": "Distante",
+            "sezione": "Sezione",
+            "dentro": "Macro"
+          },
+          "loading": "Carico il modello",
+          "noWebgl": "Il tuo browser non riesce a mostrare il modello 3D.",
+          "canvasLabel": "Modello 3D del modulo aeroponico della serra Terra 1"
+        },
+        "labels": {
+          "scaffale": "Scaffale",
+          "serbatoio": "Serbatoio",
+          "coperchio": "Coperchio",
+          "soluzione": "Soluzione",
+          "vasi": "Vasetti",
+          "piante": "Fragole",
+          "fragole": "Frutti",
+          "radici": "Radici",
+          "tubi": "Tubi",
+          "ugelli": "Ugelli",
+          "pompa": "Pompa",
+          "agitatore": "Agitatore",
+          "s_ph": "pH",
+          "s_ec": "EC",
+          "led": "LED",
+          "quadro": "Raspberry Pi",
+          "s_clima": "T / UR",
+          "s_aria": "CO₂ · O₂",
+          "cavi": "Cavi"
+        }
+      }
+    },
+    "progetti": {
+      "statement": "Prima lo costruiamo, poi lo raccontiamo",
+      "lead": "Ogni progetto parte da un problema misurabile e finisce con un impianto che funziona, oppure con il motivo per cui non ha funzionato. Le due cose valgono uguale.",
+      "bentoLabel": "Tutti i progetti",
+      "close": "Chiudi",
+      "goTo": "Vai a {page}",
+      "illustrative": "Immagine illustrativa",
+      "photo": "Foto {n} di {total}"
+    },
+    "storia": {
+      "videoAlt": "Timelapse illustrativo: un laboratorio vuoto si riempie, si monta una serra e le piante crescono",
+      "statement": "Da un'aula vuota a una serra che cresce",
+      "lead": "La nostra storia in quattro capitoli, dalla prima riunione alle due unità di oggi.",
+      "chaptersLabel": "I capitoli della storia",
+      "unconfirmed": "Da confermare",
+      "gallery": {
+        "heading": "Dall'archivio",
+        "label": "Immagini d'archivio del team",
+        "prev": "Scorri indietro",
+        "next": "Scorri avanti",
+        "a": {
+          "kicker": "Lana di roccia",
+          "title": "I primi germogli",
+          "body": "Prima di un impianto, un vassoio di cubetti e molta pazienza."
+        },
+        "b": {
+          "kicker": "Teca",
+          "title": "Il primo prototipo",
+          "body": "Smontato e rimontato più volte di quante ne ricordiamo."
+        },
+        "c": {
+          "kicker": "Teca",
+          "title": "Di sera, in laboratorio",
+          "body": "La teca accesa quando tutti sono già andati via."
+        },
+        "d": {
+          "kicker": "Laboratorio",
+          "title": "Il frigo degli adesivi",
+          "body": "Ogni gara, ogni evento, un adesivo in più."
+        },
+        "e": {
+          "kicker": "Cantiere",
+          "title": "Tubi e cassette",
+          "body": "Il materiale di un impianto prima di diventare un impianto."
+        }
+      },
+      "futureHeading": "Il prossimo capitolo",
+      "futureBody": "Lo scriviamo con chi arriva adesso: studenti che vogliono costruire, aziende e istituzioni con un problema da risolvere.",
+      "futureProjects": "Guarda i progetti",
+      "founderAt": "oggi in",
+      "teamHeading": "Le persone",
+      "teamEmpty": "TODO_CLIENT: elenco dei membri, ruolo e corso di studi.",
+      "teamTodo": "Da confermare",
+      "teamPortraitAlt": "Ritratto di un membro del team su fondo bianco"
+    },
+    "spazio": {
+      "gallery": {
+        "heading": "Il banco di prova",
+        "label": "Immagini dell'unità spazio",
+        "prev": "Scorri indietro",
+        "next": "Scorri avanti",
+        "a": {
+          "kicker": "Growbox",
+          "title": "Le vasche di prova",
+          "body": "Vasche di substrato sotto la stessa luce delle fragole: qui si provano le miscele."
+        },
+        "b": {
+          "kicker": "Astro-Tuber",
+          "title": "Il progetto in aula",
+          "body": "Il lavoro sui tuberi in condizioni marziane, presentato al Politecnico."
+        },
+        "c": {
+          "kicker": "Regolite",
+          "title": "Dove vogliamo arrivare",
+          "body": "Un seme, un vassoio di suolo simulato e un cartellino per ogni dose. Immagine illustrativa."
+        }
+      },
+      "statement": "Rendere fertile il suolo di Marte",
+      "lead": "SmartGreen Space lavora su regolite marziana simulata: un terreno senza sostanza organica, in cui una pianta da sola non attecchisce. Lo correggiamo in dosi diverse, coltiviamo, misuriamo, e con quei dati alleniamo un algoritmo che impari in quali quantità il suolo diventa fertile.",
+      "imageAlt": "Ricostruzione: la growbox del laboratorio con una vasca di regolite rossa e i primi germogli",
+      "whyHeading": "Perché lo studiamo",
+      "why": "Chi coltiverà su Marte non potrà portarsi dietro la terra. Dovrà usare quella che trova, e sapere esattamente quanto aggiungere. La stessa domanda, quanto basta perché un suolo povero dia un raccolto, vale anche quaggiù, sui terreni impoveriti.",
+      "workHeading": "Su cosa lavoriamo",
+      "workEmpty": "TODO_CLIENT: miscele e dosi provate, dati raccolti, stato dell'algoritmo, collaborazioni e pubblicazioni."
+    },
+    "terra": {
+      "statement": "Radici nell'acqua, previsioni nei dati",
+      "lead": "SmartGreen Terra raccoglie tutto il lavoro fuori suolo, idroponica e aeroponica. Coltiviamo fragole, basilico e ortaggi in vasche e canaline che misuriamo ogni giorno, e con quelle misure alleniamo un algoritmo che impari a prevedere come cresce una pianta.",
+      "imageAlt": "Piante di fragola in una growbox, sotto le barre LED",
+      "whyHeading": "Perché misuriamo tutto",
+      "why": "Una pianta in idroponica vive dentro numeri che possiamo leggere: conducibilità, pH, temperatura dell'acqua, ore di luce. Se registriamo quei numeri insieme alla crescita, pianta per pianta, abbiamo il materiale per insegnare a un modello a leggere il futuro di una coltura.",
+      "methodsHeading": "Due modi di coltivare senza terra",
+      "hydroName": "Idroponica",
+      "hydro": "Le radici stanno in una soluzione di acqua e nutrienti che circola in vasche e canaline NFT. È il sistema su cui lavoriamo da più tempo, a partire dalle fragole.",
+      "aeroName": "Aeroponica",
+      "aero": "Le radici restano sospese nell'aria e ricevono una nebbia di soluzione nutritiva. Il prototipo in teca serve a capire di quanta acqua ha davvero bisogno una pianta.",
+      "gallery": {
+        "heading": "Dentro le vasche",
+        "label": "Immagini dell'unità terra",
+        "prev": "Scorri indietro",
+        "next": "Scorri avanti",
+        "a": {
+          "kicker": "Aeroponica",
+          "title": "Radici in vista",
+          "body": "Nella teca le radici crescono sospese, e si possono guardare mentre crescono."
+        },
+        "b": {
+          "kicker": "Impollinazione",
+          "title": "A mano, fiore per fiore",
+          "body": "Dentro la growbox non ci sono insetti: il polline lo sposta un pennello."
+        },
+        "c": {
+          "kicker": "Sensori",
+          "title": "Le centraline",
+          "body": "Ogni vasca ha la sua scatola di sonde, e ogni lettura finisce in un registro."
+        },
+        "d": {
+          "kicker": "Raccolto",
+          "title": "Il primo rosso",
+          "body": "La prova che il ciclo funziona si mangia."
+        },
+        "e": {
+          "kicker": "La teca",
+          "title": "Accesa, dietro il vetro",
+          "body": "La teca montata nell'atrio del campus: legno, una lampada LED e la vasca a sedici fori che aspetta le piantine."
+        },
+        "f": {
+          "kicker": "Costruzione",
+          "title": "Legno e catene",
+          "body": "Un telaio di legno, la lampada LED appesa alle catene e la vasca sul tavolo. Il resto lo fanno le piante."
+        },
+        "g": {
+          "kicker": "Il cartello",
+          "title": "Lavori in corso",
+          "body": "Il cartello l'abbiamo scritto a mano: la teca è pronta, la vasca aspetta le prime piantine."
+        }
+      },
+      "photoAlt": "Fiori di fragola nel verde di una vasca",
+      "mlHeading": "L'algoritmo",
+      "ml": "L'obiettivo è un modello di machine learning che, dalle condizioni della vasca, stimi come crescerà una pianta nei giorni successivi. Oggi siamo nella fase che conta di più e si vede meno: raccogliere dati puliti, con lo stesso metodo, abbastanza a lungo.",
+      "mlEmpty": "TODO_CLIENT: stato dell'algoritmo, variabili raccolte, periodo di misura e prime valutazioni.",
+      "cta": "Le serre"
+    },
+    "unisciti": {
+      "videoAlt": "Due persone al banco del laboratorio: una collega una scheda di sensori, l'altra sistema un vassoio di piantine sotto il LED",
+      "statement": "Scrivici",
+      "lead": "Una pagina sola per due strade: entrare nel team se studi al Politecnico, oppure lavorare con noi se hai un progetto. Compila il modulo, ti rispondiamo noi.",
+      "formHeading": "Il modulo",
+      "form": {
+        "type": "Perché ci scrivi",
+        "typeOptions": {
+          "team": "Entro nel team",
+          "progetto": "Ho un progetto"
+        },
+        "name": "Nome e cognome",
+        "email": "Email",
+        "study": "Corso di studi",
+        "org": "Azienda o ente",
+        "message": "Messaggio",
+        "messageHintTeam": "Raccontaci perché vuoi entrare e cosa ti piacerebbe fare.",
+        "messageHintProject": "Spazio disponibile, colture, tempi, e tutto quello che sai già.",
+        "consent": "Acconsento al trattamento dei miei dati solo per rispondere a questo messaggio.",
+        "submit": "Invia",
+        "subject": "Messaggio dal sito SmartGreen"
+      },
+      "clips": {
+        "heading": "Com'è, da dentro",
+        "label": "Video del team al lavoro",
+        "prev": "Scorri indietro",
+        "next": "Scorri avanti",
+        "growbox": {
+          "kicker": "Montaggio",
+          "title": "Si monta la growbox",
+          "body": "Ripiani, tavolo, vasi: la tenda si riempie un pezzo alla volta.",
+          "alt": "Membri del team montano la struttura interna di una growbox a tenda"
+        },
+        "teca": {
+          "kicker": "Montaggio",
+          "title": "La teca, in due",
+          "body": "Il telaio di legno sale accanto alle vetrate, la vasca è già sul tavolo.",
+          "alt": "Due membri del team reggono il montante in legno della teca accanto alle vetrate"
+        },
+        "lavagna": {
+          "kicker": "Laboratorio",
+          "title": "Anche alla lavagna",
+          "body": "Prima delle piante c'è la chimica: la molecola si disegna a mano, in camice.",
+          "alt": "Uno studente in camice disegna una molecola alla lavagna, con le beute in primo piano"
+        }
+      }
+    },
+    "contatti": {
+      "imageAlt": "Il banco del laboratorio, con attrezzi e prototipi",
+      "statement": "Dove siamo e quando ci trovi",
+      "addressHeading": "Il laboratorio",
+      "address": "TODO_CLIENT: edificio, via e aula.",
+      "meetingHeading": "La riunione settimanale",
+      "meeting": "TODO_CLIENT: giorno, ora e aula della riunione aperta. Le porte sono aperte.",
+      "writeHeading": "Social",
+      "write": "TODO_CLIENT: i canali social del team.",
+      "peopleHeading": "Scrivici",
+      "peopleTodo": "Da confermare"
+    },
+    "metodo": {
+      "imageAlt": "Vasca di fragole con i tubi dell'irrigazione",
+      "statement": "Su cosa poggia quello che scriviamo",
+      "lead": "Questa pagina esiste per una ragione sola: ogni numero e ogni affermazione sul sito deve poter essere verificata da chi la legge. Se un dato non ha una base di calcolo dichiarata, non lo pubblichiamo.",
+      "waterHeading": "Acqua",
+      "waterBody": "L'impianto lavora a ciclo chiuso. L'acqua che le piante non assorbono viene raccolta nel serbatoio di ritorno, filtrata, corretta nei nutrienti e rimessa in linea. Durante il ciclo non c'è scarico verso l'esterno: le perdite sono l'evaporazione e l'acqua che esce dentro la pianta raccolta.",
+      "pendingHeading": "Un dato che non pubblichiamo ancora",
+      "pendingBody": "Il nostro brand book riporta una riduzione del consumo di acqua del 90%. È un confronto, e un confronto senza termine di paragone dichiarato non è verificabile: 90% in meno rispetto a quale coltura, quale metodo e quale stagione. Finché non fissiamo la base di calcolo e il periodo di misura, il numero resta fuori dal sito.",
+      "updatedLabel": "Ultimo aggiornamento",
+      "updated": "settembre 2026"
+    },
+    "brand": {
+      "statement": "Le linee guida del marchio",
+      "lead": "Come si chiama il marchio, che cosa promette e come va usato. Qui trovi i tre marchi, i colori, i caratteri, le regole d'uso e il brand book completo da scaricare.",
+      "payoffHeading": "Payoff",
+      "payoff": "Nutriamo talenti, sfamiamo il futuro",
+      "visionHeading": "Vision",
+      "vision": "Il punto di riferimento del Polito per il settore primario",
+      "missionHeading": "Mission",
+      "mission": "Informare menti e creare prototipi all'avanguardia",
+      "marksHeading": "Tre marchi, una famiglia",
+      "marksLead": "SmartGreen è il marchio principale. Space e Terra sono le due unità di ricerca, e ognuna ha il suo fondo e il suo colore.",
+      "marks": {
+        "green": "Il marchio principale. Firma il team, i luoghi, il laboratorio e tutto quello che non appartiene a un'unità.",
+        "greenspace": "L'unità che lavora sulla regolite marziana simulata, per capire a quali dosi un suolo diventa fertile.",
+        "terra": "Progetti su applicazioni prevalentemente terrestri, che adattano il sistema produttivo al cambiamento climatico."
+      },
+      "markDownload": "Scarica il simbolo",
+      "markFormat": "SVG",
+      "coloursHeading": "Colori",
+      "coloursLead": "Pochi colori, quasi tutti neutri. Il marchio vive in bianco e nero, i fondi caldi e freddi gli fanno spazio. Tocca un colore per copiarne il codice.",
+      "swatches": {
+        "ink": {
+          "name": "Inchiostro",
+          "role": "Titoli, testi e marchio su fondo chiaro"
+        },
+        "white": {
+          "name": "Bianco",
+          "role": "Marchio e testi su fondo scuro o su foto"
+        },
+        "paper": {
+          "name": "Carta",
+          "role": "Fondo delle pagine del sito"
+        },
+        "sky": {
+          "name": "Cielo",
+          "role": "Fondo del brand book e dei pannelli"
+        },
+        "clay": {
+          "name": "Argilla",
+          "role": "Accento, l'unico colore saturo. Da usare poco"
+        },
+        "umber": {
+          "name": "Bruno",
+          "role": "Fondo di SmartGreen Space"
+        },
+        "sand": {
+          "name": "Sabbia",
+          "role": "La parola space nel logotipo"
+        },
+        "moss": {
+          "name": "Muschio",
+          "role": "Fondo di SmartGreen Terra"
+        },
+        "leaf": {
+          "name": "Foglia",
+          "role": "La parola terra nel logotipo"
+        }
+      },
+      "copy": "Copia",
+      "copied": "Copiato",
+      "copyLabel": "Copia il codice colore",
+      "typeHeading": "Caratteri",
+      "type": {
+        "serif": "Per i titoli e le frasi del marchio. Un serif morbido, che dà alla tecnologia un tono umano.",
+        "sans": "Per testi, didascalie e pulsanti. Un sans serif pulito, leggibile anche a misure piccole."
+      },
+      "rulesHeading": "Come usare il marchio",
+      "rules": [
+        "Si scrive SmartGreen, tutto attaccato, con la G maiuscola. Mai Smart Green, Smartgreen o SMARTGREEN.",
+        "Ogni marchio ha il suo simbolo. Le foglie arrotondate sono di SmartGreen e di Terra, quelle appuntite solo di Space. I due simboli non stanno mai sulla stessa superficie.",
+        "Il simbolo è monocromo: nero su fondo chiaro, bianco su fondo scuro o su foto. Non si colora, nemmeno di verde.",
+        "Simbolo e scritta non si deformano, non si ruotano e non si separano. Niente ombre, contorni o effetti.",
+        "Sulle foto il testo va nella parte più tranquilla dell'immagine, di solito in basso, con una sfumatura scura che sale dal bordo.",
+        "I titoli sono in Noto Serif, tutto il resto in Prompt. Nessun altro carattere."
+      ],
+      "bookHeading": "Il brand book",
+      "bookBody": "Marchio, colori, caratteri e key visual, nella versione completa preparata per il team.",
+      "bookCta": "Scarica il brand book",
+      "bookMeta": "PDF, 27 pagine, 8 MB",
+      "ds": {
+        "heading": "Il design system",
+        "lead": "Tutti i pezzi del sito, dal più piccolo al più grande. Ognuno è il componente vero, lo stesso che usano le pagine: si cambia una volta, nel file o nel token indicato sotto, e il cambio arriva ovunque.",
+        "changeIn": "Si cambia in",
+        "groups": {
+          "foundations": {
+            "title": "Fondamenta",
+            "body": "I token: misure, raggi, testo e linee delle icone. Sono i valori da cui dipende tutto il resto."
+          },
+          "atoms": {
+            "title": "Atomi",
+            "body": "I pezzi indivisibili: bottoni, icone, frecce, titoli, simboli."
+          },
+          "molecules": {
+            "title": "Molecole",
+            "body": "Atomi messi insieme: card, schede dati, campi del modulo."
+          },
+          "organisms": {
+            "title": "Organismi",
+            "body": "Le sezioni intere che compongono le pagine, con il file da aprire per cambiarle."
+          }
+        },
+        "labels": {
+          "type": "Testo",
+          "radius": "Raggi",
+          "spacing": "Spaziature",
+          "buttons": "Bottoni",
+          "onDark": "Bottoni su fondo scuro o su foto",
+          "iconButtons": "Bottoni icona",
+          "icons": "Icone",
+          "marks": "Simboli",
+          "headings": "Frasi ed etichette",
+          "loader": "Caricamento",
+          "card": "Card con foto",
+          "stat": "Scheda dati",
+          "steps": "Passaggi",
+          "fields": "Campi del modulo",
+          "swatch": "Campione colore"
+        },
+        "sample": {
+          "primary": "Entra nel team",
+          "secondary": "Collabora con noi",
+          "text": "Scopri il metodo",
+          "eyebrow": "Etichetta di sezione",
+          "prev": "Precedente",
+          "next": "Successivo",
+          "cardKicker": "Laboratorio",
+          "cardTitle": "Germogli nel vassoio",
+          "cardBody": "I primi giorni, nel substrato scelto per ogni sistema.",
+          "fieldName": "Nome e cognome",
+          "fieldEmail": "Email",
+          "fieldInterest": "Cosa ti interessa",
+          "fieldPlaceholder": "Scegli una voce",
+          "optionTeam": "Entrare nel team",
+          "optionProject": "Collaborare a un progetto",
+          "loading": "Caricamento in corso"
+        },
+        "organisms": {
+          "SiteHeader": "La navbar in cima a ogni pagina.",
+          "MobileNav": "Il menu a tutto schermo sul telefono.",
+          "SiteFooter": "Il piè di pagina, con la navigazione completa.",
+          "PageHero": "L'apertura di pagina con una foto a tutta larghezza.",
+          "EditorialOpener": "L'apertura di pagina con una frase e un testo, senza foto.",
+          "SplitOpener": "L'apertura divisa in due strade.",
+          "Band": "La sezione standard: etichetta, titolo, contenuto, azione.",
+          "FullBleedPhoto": "Una foto a tutta larghezza con la didascalia.",
+          "Carousel": "Una fila di card che scorre di lato.",
+          "StackCards": "Card che si impilano mentre scorri.",
+          "TileWall": "Un muro di riquadri.",
+          "IndexTable": "Un elenco in ordine di anno.",
+          "RequestForm": "Il modulo di contatto e candidatura."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "logoGreen": "SmartGreen",
+    "logoGreenspace": "SmartGreen Space",
+    "logoTerra": "SmartGreen Terra",
+    "toTop": "Torna su"
+  }
+}

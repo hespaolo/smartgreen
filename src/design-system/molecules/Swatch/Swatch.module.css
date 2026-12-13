@@ -1,0 +1,37 @@
+.root {
+  display: flex; flex-direction: column; text-align: left;
+  width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+  background: var(--surface-card); color: var(--text-body);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  font: inherit;
+  transition: transform 200ms ease;
+}
+.root:hover { transform: translateY(-2px); }
+.root:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+/* The chip carries its own hairline, because white and paper would otherwise
+   dissolve into the card. */
+.chip {
+  display: block; aspect-ratio: 4 / 3;
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.text { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-4) var(--space-5); }
+.name { font-family: var(--font-heading); font-size: var(--size-h4); color: var(--text-heading); }
+.role { font-size: var(--size-caption); color: var(--text-muted); flex: 1; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); }
+.hex {
+  font-family: var(--font-ui); font-size: var(--size-body-sm);
+  letter-spacing: 0.04em; color: var(--text-heading);
+  user-select: all;
+}
+.hint {
+  font-family: var(--font-ui); font-size: var(--size-micro);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { transition: none; }
+  .root:hover { transform: none; }
+}
